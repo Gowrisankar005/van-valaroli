@@ -69,10 +69,10 @@ author: கு. திருமுருகன்
 :::image src="05-jagannath.jpeg" caption="பூரி ஜெகநாதர் கோயில், ஒடிசா" type="float"
 :::
 
-:::image src="05-lingaraja.jpeg" caption="இலிங்கராஜா கோயில், புவனேசுவரம், ஒடிசா" type="float-left"
+:::image src="05-lingaraja.jpeg" caption="இலிங்கராஜா கோயில், புவனேசுவரம், ஒடிசா" type="banner-full"
 :::
 
 சோமநாதபுரம் சிவன் கோயில் குஜராத்தில் உள்ளது.
 
-:::image src="05-somnath.jpeg" caption="சோமநாதர் கோயில், குஜராத்" type="float"
+:::image src="05-somnath.jpeg" caption="சோமநாதர் கோயில், குஜராத்" type="banner-full"
 :::

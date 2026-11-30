@@ -34,7 +34,7 @@ Columns: Draft in · MMD · Lint · Images · Proof · Final. Open topics stay T
 | 9 | இயற்கை தரும் இன்பம் | `09-iyarkai.md` | அதிரப்பள்ளி அருவி | தொகுப்பு: ஆசிரியர் குழு | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ |
 | 10 | அறநிலையச் செய்திகள் | `10-activities.md` | அறநிலைய நிகழ்வுகள் — அக்டோபர்-நவம்பர் 2026 — வரைவு | க. குமாரவேல் | ✅ | ✅ | ✅ | 🔄 | ⬜ | ⬜ |
 | 11 | அடுத்த இதழில் | `11-closing.md` | தை 2027 — இதழ் 5 | ஆசிரியர் குழு | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| — | அட்டைப்படம் | `images/cover-image.jpeg` | mother and child in a flowering field, dawn | — | ✅ | — | — | ✅ | ⬜ | ⬜ |
+| — | அட்டைப்படம் | `images/cover-image.jpeg` | mother and child in a flowering field, golden hour | — | ✅ | — | — | ✅ | ⬜ | ⬜ |
 
 Carry-over lessons from Issue 03: cover image must differ from Issue 03's (`md5` check); verify every Kural/verse against a canonical edition; re-check `section:` strings exactly match `issue_meta.json`.
 
@@ -44,13 +44,13 @@ Carry-over lessons from Issue 03: cover image must differ from Issue 03's (`md5`
 
 - `02-thirukkural`: doc title "இயல்வது கரவவல்" corrected to the ஆத்திசூடி line இயல்வது கரவேல். About 1.3 pages; the section budget is 4–5, so this draft is short.
 - `04-sangailakkiyam` is a draft. The English medical disclaimer at the end of the docx was dropped. Quoted lines are the fragments in the draft, not full verses checked against an edition. No pictures.
-- `05-kalai` stops after நாகரம். திராவிடம் and வேசரம் are only in the comparison list. `05-nagara-diagram.jpeg` is labeled in English. `05-lingaraja.jpeg` carries a Clear IAS watermark. `05-jagannath.jpeg` and `05-somnath.jpeg` are very small files. About 1.7 pages.
+- `05-kalai` stops after நாகரம். திராவிடம் and வேசரம் are only in the comparison list. On 2026-11-30 the three temple photos were replaced from `x-தமிழர் சிற்பக்கலையின் valarchi 11NOV26.docx`. The article text was left as it was. `05-jagannath.jpeg` is 480×640. `05-lingaraja.jpeg` is 1280×720, the Clear IAS mark is gone, and it is `banner-full`. `05-somnath.jpeg` is 3840×3023 and `banner-full`. `05-nagara-diagram.jpeg` is still the English-labelled diagram. About 1.7 pages of text, plus the larger photographs.
 - `07-ozhukkam` is part 1. It names the rule (boil until two of three parts remain, add a pinch of cleaned சுக்கு) and defers why, how to clean சுக்கு, and the science to the next issue. About 1.6 pages.
 - `10-activities` is a draft. Every photo from the docx is in, so the estimate is about 5.9 pages against a 2–3 page budget. `10-health-check-01.jpeg` has a Google Maps location sticker that should be cropped before this leaves draft. "zoom தளம்" was written as மெய்நிகர் தளம், matching Issue 03.
 - `09-iyarkai` (2026-11-30). Photo page, same shape as Issue 03: one picture and a short note. Place facts are the lines supplied with the photo. "83.7 ft" written as 83.7 அடி. No author was named, so the byline is தொகுப்பு: ஆசிரியர் குழு. Image is `09-athirappilly.jpeg`, type `banner-full`, because the frame is 3:2 and a 75mm banner crop would cut the cliff. The attached file is 1900×1267; the original was 6000×4000 and was downscaled on receipt. About 0.5 pages.
 - `08-manam` (2026-11-29). Same series, not the continuation Part 2 promised. Issue 03 already printed பகுதி 2 (மனம் எனும் ஏணி) and closed by promising the difference between மனம் and உள்ளம். This file titles itself இரண்டாம் பாகம், repeats Part 2's three topics as a bare list (பகுத்தறிவு, பேயும் ஏணியும், ராமானுஜம்), and then writes new material: பரோபகாரம் and சத்துவிசாரம். மனமும் உள்ளமும் is not in the draft. Unsigned; byline is the series author ம. அபிராமி. "மண் — மனம் — மனிதன்" restored to மன், as Issue 02 corrected it. இதாழ் → இதழ், அதுத்த → அடுத்த, வள்ளலா → வள்ளலார். Verse lines not checked against an edition. About 2.9 pages; the section budget is 2. Subtitle names the new subject and does not say பகுதி 2 or பகுதி 3.
 
-Still not received: நூல் மதிப்புரை and அடுத்த இதழில். The promised மனம் / உள்ளம் contrast is still open. Cover is in: `images/cover-image.jpeg`, 1600×2400, md5-distinct from Issues 02 and 03. The corner mark was removed on 2026-11-30. The attached copy had been reduced to 1267×1900; intake used the matching full-size file.
+Still not received: நூல் மதிப்புரை and அடுத்த இதழில். The promised மனம் / உள்ளம் contrast is still open. Cover is in: `images/cover-image.jpeg`, 1600×2400, md5-distinct from Issues 02 and 03. Replaced on 2026-11-30 with the golden-hour mother and child in a flowering field. The source was 1024×1536 and was resampled with Lanczos. No corner mark. The sky is open enough for the masthead; the flowers sit in the teaser band.
 
 ---
 
