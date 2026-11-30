@@ -10,6 +10,14 @@ Step-by-step checklist for producing each magazine issue from scratch.
 2. Assign one author per article
 3. Send `docs/Author_Guide.docx` + `docs/MMD_Specification.md` to each author
 4. Set submission deadline (allow 1 week for revisions)
+5. Commission a **new cover** for this issue and save it as
+   `images/cover-image.jpeg` (`.jpg` and `.png` are also accepted, as are
+   `cover.jpg` / `cover.jpeg` / `cover.png`). Portrait, about 1600×2200 px
+   or larger. It is required on every issue, collected with the articles,
+   not after the build. Compare it with `md5` against
+   `issues/released/*/images/cover-image.*` and reject a byte copy — Issue 02
+   shipped Issue 01's cover until that check caught it. Without the file,
+   the build falls back to a shared placeholder.
 
 ### Default sections (11, matching Issue 02's actual final shape)
 
@@ -39,7 +47,7 @@ cd van-valaroli/magazine-toolkit   # or wherever you cloned the repo
 # is the full, validated 11-article issue (better as a real reference for
 # issue_meta.json's schema, masthead override shape, and article/image naming
 # conventions)
-cp -r issues/_starter-template issues/Issue-03
+cp -r issues/_starter-template issues/Issue-04
 # then delete the sample articles/images you don't need and add your own
 ```
 
@@ -48,7 +56,7 @@ a closer starting point), **delete its `final/` folder and `ISSUE-NN_PLAN.md`
 first** — those are that specific issue's shipped output and production plan,
 not part of a fresh issue's starting skeleton.
 
-Edit `issues/Issue-03/issue_meta.json`:
+Edit `issues/Issue-04/issue_meta.json`:
 - Bump `issue_number`
 - Set `tamil_month`, `year`, `year_tamil`, `english_dates`
 - Update the `sections` list to match this issue's content
@@ -67,8 +75,8 @@ it first, then promote the cleaned result into the real `articles/`.
 ### 3a. Stage the raw submission
 
 ```bash
-mkdir -p issues/Issue-03/_drafts/02-thirukkural
-cp ~/Downloads/thirukkural-draft.docx issues/Issue-03/_drafts/02-thirukkural/source.docx
+mkdir -p issues/Issue-04/_drafts/02-thirukkural
+cp ~/Downloads/thirukkural-draft.docx issues/Issue-04/_drafts/02-thirukkural/source.docx
 ```
 
 `_drafts/` is gitignored — it's intake scratch, never a deliverable. **If the
@@ -79,10 +87,10 @@ revision replaces the draft, it doesn't append to it.
 ### 3b. Convert to a rough MMD draft
 
 ```bash
-pandoc issues/Issue-03/_drafts/02-thirukkural/source.docx \
+pandoc issues/Issue-04/_drafts/02-thirukkural/source.docx \
     -t markdown \
-    --extract-media=issues/Issue-03/_drafts/02-thirukkural/images \
-    -o issues/Issue-03/_drafts/02-thirukkural/converted.md
+    --extract-media=issues/Issue-04/_drafts/02-thirukkural/images \
+    -o issues/Issue-04/_drafts/02-thirukkural/converted.md
 ```
 
 This is the same technique used for Issue 02's conversion (see
@@ -98,16 +106,16 @@ Editor turns `converted.md`'s raw pandoc output into proper MMD syntax
 (frontmatter, `##` subheads, `:::quote`/`:::box`/`:::image`/`:::closing`
 directives — see `docs/MMD_Specification.md`), then:
 
-1. Save the cleaned result as `issues/Issue-03/articles/NN-name.md`
+1. Save the cleaned result as `issues/Issue-04/articles/NN-name.md`
 2. Copy the final images (from `_drafts/.../images/`, cropped/renamed as
-   needed) into `issues/Issue-03/images/`
+   needed) into `issues/Issue-04/images/`
 3. Ensure the `section` field in the frontmatter exactly matches the
    `section_name` in `issue_meta.json`
 
 ### 3d. Verify integrity post-conversion
 
 ```bash
-python validate_mmd.py issues/Issue-03/articles/NN-name.md --issue issues/Issue-03
+python validate_mmd.py issues/Issue-04/articles/NN-name.md --issue issues/Issue-04
 ```
 
 Checks frontmatter completeness, section-name match, referenced images
@@ -117,11 +125,12 @@ done, not just at the end of the issue.
 
 ### Article folder example
 
-Based on Issue 02's actual (validated, shipped) layout — `issues/released/Issue-02/`
-is a working reference if you want to see real examples of each piece below:
+The 11-section order used since Issue 03. `issues/released/Issue-02/`
+is a working reference for real articles and images; its last three files
+are numbered differently (activities, closing, then iyarkai).
 
 ```
-issues/Issue-03/
+issues/Issue-04/
 ├── issue_meta.json
 ├── articles/
 │   ├── 01-thalaiyangam.md
@@ -132,9 +141,9 @@ issues/Issue-03/
 │   ├── 06-nool-mathippurai.md
 │   ├── 07-ozhukkam.md
 │   ├── 08-manam.md
-│   ├── 09-activities.md
-│   ├── 10-closing.md
-│   └── 11-iyarkai.md
+│   ├── 09-iyarkai.md
+│   ├── 10-activities.md
+│   └── 11-closing.md
 └── images/
     ├── cover-image.jpeg     ← cover background (required)
     ├── lotus-pond-01.jpg
@@ -148,8 +157,8 @@ issues/Issue-03/
 source .venv/bin/activate
 
 python make_magazine.py \
-    --from-issue issues/Issue-03 \
-    output/VAN_Vallaroli_Purattasi2026.pdf
+    --from-issue issues/Issue-04 \
+    output/VAN_Vallaroli_Karthigai2026.pdf
 ```
 
 This runs all 5 steps automatically:
@@ -165,7 +174,7 @@ This runs all 5 steps automatically:
 If you'd rather run the stages by hand (useful when debugging one stage), the
 equivalent manual sequence is:
 ```bash
-python build_issue_html.py issues/Issue-03 source/VAN_Vallaroli_<Month><Year>_base.html
+python build_issue_html.py issues/Issue-04 source/VAN_Vallaroli_<Month><Year>_base.html
 python fix_html.py source/VAN_Vallaroli_<Month><Year>_base.html source/VAN_Vallaroli_<Month><Year>_fixed.html
 python rebalance_sections.py source/VAN_Vallaroli_<Month><Year>_fixed.html source/VAN_Vallaroli_<Month><Year>.html
 python build_text_pdf.py source/VAN_Vallaroli_<Month><Year>.html output/VAN_Vallaroli_<Month><Year>.pdf
@@ -177,7 +186,7 @@ python compare_html.py source/VAN_Vallaroli_<Month><Year>_fixed.html source/VAN_
 Open `output/VAN_Vallaroli_<Month><Year>.pdf` and verify:
 
 ### Cover & front matter
-- [ ] Cover image displays correctly
+- [ ] Cover image displays correctly, and it is this issue's new art (not a previous cover)
 - [ ] Issue number + Tamil month + year on cover pill
 - [ ] Teaser list shows up to 6 dynamic lines (`section — topic_title` from this issue)
 - [ ] Page 2 (imprint) — issue info correct
@@ -214,7 +223,7 @@ While the build runs, glance at the `rebalance_sections.py` output:
 Make changes to the markdown / images, then re-run:
 
 ```bash
-python make_magazine.py --from-issue issues/Issue-03 output/VAN_Vallaroli_Purattasi2026.pdf
+python make_magazine.py --from-issue issues/Issue-04 output/VAN_Vallaroli_Karthigai2026.pdf
 ```
 
 Common fixes:
@@ -238,7 +247,7 @@ Common fixes:
 # Generate all 5 theme variants
 for theme in default peacock blue terracotta saffron; do
     python make_magazine.py \
-        --from-issue issues/Issue-03 \
+        --from-issue issues/Issue-04 \
         output/VAN_Vallaroli_${theme}.pdf \
         --theme $theme
 done
@@ -255,10 +264,10 @@ done
 ## Phase 9 — Promote to released
 
 ```bash
-git mv issues/Issue-03 issues/released/Issue-03
-mkdir -p issues/released/Issue-03/final
-mv source/VAN_Vallaroli_Purattasi2026*.html issues/released/Issue-03/final/
-cp output/VAN_Vallaroli_Purattasi2026.pdf issues/released/Issue-03/final/
+git mv issues/Issue-04 issues/released/Issue-04
+mkdir -p issues/released/Issue-04/final
+mv source/VAN_Vallaroli_Karthigai2026*.html issues/released/Issue-04/final/
+cp output/VAN_Vallaroli_Karthigai2026.pdf issues/released/Issue-04/final/
 ```
 
 See `issues/released/README.md` for the full shape. This is the durable

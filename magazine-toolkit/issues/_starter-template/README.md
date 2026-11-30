@@ -8,7 +8,7 @@ on its own, so it doubles as the pipeline's smoke test.
 
 ```bash
 cd magazine-toolkit
-cp -r issues/_starter-template issues/Issue-03
+cp -r issues/_starter-template issues/Issue-04
 ```
 
 Then:
@@ -25,16 +25,20 @@ Then:
    If author submissions arrive as `.docx`/raw text first, stage them in
    `_drafts/` and convert before they land here — see `PRODUCTION_WORKFLOW.md`
    Phase 3 for that intake workflow.
-3. **Validate:**
+3. **Place the cover.** Every issue needs its own portrait at
+   `images/cover-image.jpeg` (about 1600×2200 px or larger; `.jpg` and
+   `.png` are also accepted). It must not be a copy of a previous issue's
+   cover. The rule is in `PRODUCTION_WORKFLOW.md` Phase 1.
+4. **Validate:**
    ```bash
-   python validate_mmd.py issues/Issue-03/articles/*.md --issue issues/Issue-03
+   python validate_mmd.py issues/Issue-04/articles/*.md --issue issues/Issue-04
    ```
-4. **Build:**
+5. **Build:**
    ```bash
-   python make_magazine.py --from-issue issues/Issue-03 output/VAN_Vallaroli_<Month><Year>.pdf
+   python make_magazine.py --from-issue issues/Issue-04 output/VAN_Vallaroli_<Month><Year>.pdf
    ```
-5. Once it ships, promote it: move `issues/Issue-03/` into
-   `issues/released/Issue-03/`, add a `final/` folder with the shipped
+6. Once it ships, promote it: move `issues/Issue-04/` into
+   `issues/released/Issue-04/`, add a `final/` folder with the shipped
    HTML + PDF (see `issues/released/README.md`).
 
 ## What's in this folder

@@ -15,27 +15,42 @@ General reference: `PRODUCTION_WORKFLOW.md`. Moves into `issues/released/Issue-0
 
 The next release is 1 பிப்ரவரி 2027. That date falls in தை, so the teaser is தை 2027, not மார்கழி. Issue 03's first scaffold named the following Tamil month (ஐப்பசி) and had to be corrected the same way.
 
-Already promised in Issue 03's closing page: மனம் தொடர் Part 3 (ம. அபிராமி; Part 2 ends on மனம் versus உள்ளம்), the next ஒழுக்கம் (ஏ. ஹரிஹரன்; the 4th of வள்ளலார்'s 28, name not chosen), and a flower a reader names for சங்க இலக்கியம். Fiction is still open: Issue 03 editorial note E7 says another author; the புதுமைப்பித்தன் series is not assumed.
+Already promised in Issue 03's closing page: மனம் தொடர் would next take up மனமும் உள்ளமும் (ம. அபிராமி). The draft now in hand does not do that; see the row below. Also promised: a reader-named flower. The flower draft in hand is பெருந்தண் சண்பகம். The 4th ஒழுக்கம் arrived as வெந்நீர் அருந்தல், part 1. சிறுகதை is ஆலமரத்துச் சாமியார் by கி.வா.ஜகந்நாதன்.
 
-## 2. Content tracker (one row per article)
+## 2. Content tracker (one row per article, plus the cover)
 
-Columns: Draft in · MMD · Lint · Images · Proof · Final. Open topics stay TBD — check the rotation tracker in root `CLAUDE.md` PART 6 before assigning. Standing series authors are named below; they are not a new assignment.
+Columns: Draft in · MMD · Lint · Images · Proof · Final. Open topics stay TBD — check the rotation tracker in root `CLAUDE.md` PART 6 before assigning. Standing series authors are named below; they are not a new assignment. The cover is required for this issue and for every later one (`PRODUCTION_WORKFLOW.md` Phase 1).
 
 | # | Section | File | Topic | Author | Draft in | MMD | Lint | Images | Proof | Final |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | தலையங்கம் | `01-thalaiyangam.md` | TBD | TBD | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 2 | திருக்குறள் ஆய்வு | `02-thirukkural.md` | TBD | TBD | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 3 | சிறுகதை | `03-sirukathai.md` | Open — another author, or the next புதுமைப்பித்தன் story (E7) | TBD | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 4 | சங்க இலக்கியம் | `04-sangailakkiyam.md` | A flower a reader names (not தாமரை, Issue 02's flower essay, or செங்காந்தள்) | TBD | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 5 | தமிழகக் கலைகள் | `05-kalai.md` | TBD | TBD | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 1 | தலையங்கம் | `01-thalaiyangam.md` | அன்பெனும் ஆயுதம் | மு. முத்துஜோதி | ✅ | ✅ | ✅ | — | ⬜ | ⬜ |
+| 2 | திருக்குறள் ஆய்வு | `02-thirukkural.md` | இயல்வது கரவேல் (குறள் 1035, 228) | வெ. வானதி | ✅ | ✅ | ✅ | — | ⬜ | ⬜ |
+| 3 | சிறுகதை | `03-sirukathai.md` | ஆலமரத்துச் சாமியார் (கலைமகள், 1950) | கி.வா.ஜகந்நாதன் | ✅ | ✅ | ✅ | — | ⬜ | ⬜ |
+| 4 | சங்க இலக்கியம் | `04-sangailakkiyam.md` | பெருந்தண் சண்பகம் — வரைவு | இரா. கௌரிசங்கர் | ✅ | ✅ | ✅ | — | ⬜ | ⬜ |
+| 5 | தமிழகக் கலைகள் | `05-kalai.md` | மரக்கோவிலிலிருந்து கற்றளி வரை | கு. திருமுருகன் | ✅ | ✅ | ✅ | 🔄 | ⬜ | ⬜ |
 | 6 | நூல் மதிப்புரை | `06-nool-mathippurai.md` | TBD | TBD | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 7 | ஓர் ஒழுக்கம் | `07-ozhukkam.md` | 4th of the 28; name not chosen | ஏ. ஹரிஹரன் (lessons 1–3) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 8 | மனம் தொடர் | `08-manam.md` | Part 3 — மனமும் உள்ளமும் | ம. அபிராமி (parts 1–2) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 9 | இயற்கை தரும் இன்பம் | `09-iyarkai.md` | TBD | TBD | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 10 | அறநிலையச் செய்திகள் | `10-activities.md` | அறநிலைய நிகழ்வுகள் — அக்டோபர்-நவம்பர் 2026 | TBD | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| 7 | ஓர் ஒழுக்கம் | `07-ozhukkam.md` | வெந்நீர் அருந்தல் — நான்காம் ஒழுக்கம், முதல் பாகம் | ஏ. ஹரிஹரன் | ✅ | ✅ | ✅ | — | ⬜ | ⬜ |
+| 8 | மனம் தொடர் | `08-manam.md` | மனம் என்னும் மந்திரச் சாவி — பரோபகாரமும் சத்துவிசாரமும் | ம. அபிராமி | ✅ | ✅ | ✅ | — | ⬜ | ⬜ |
+| 9 | இயற்கை தரும் இன்பம் | `09-iyarkai.md` | அதிரப்பள்ளி அருவி | தொகுப்பு: ஆசிரியர் குழு | ✅ | ✅ | ✅ | ✅ | ⬜ | ⬜ |
+| 10 | அறநிலையச் செய்திகள் | `10-activities.md` | அறநிலைய நிகழ்வுகள் — அக்டோபர்-நவம்பர் 2026 — வரைவு | க. குமாரவேல் | ✅ | ✅ | ✅ | 🔄 | ⬜ | ⬜ |
 | 11 | அடுத்த இதழில் | `11-closing.md` | தை 2027 — இதழ் 5 | ஆசிரியர் குழு | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| — | அட்டைப்படம் | `images/cover-image.jpeg` | mother and child in a flowering field, dawn | — | ✅ | — | — | ✅ | ⬜ | ⬜ |
 
 Carry-over lessons from Issue 03: cover image must differ from Issue 03's (`md5` check); verify every Kural/verse against a canonical edition; re-check `section:` strings exactly match `issue_meta.json`.
+
+`03-sirukathai.md` is the scan of கலைமகள், 1950, cleaned the way Issue 03's reprint was: author's words kept (சுச்ருஷை, ஜுரம், வேஷம், நமஸ்காரம்), broken line-wraps joined (கொண்டு, சொல்லிக்கொண்டு, நோய்வாய்ப்பட்டு, காலத்திலோ, உண்டாகவில்லை, கண்டுவிட்டோம்), quotation marks normalized, and the life-sketch cut to two sentences under `## ஆசிரியர் குறிப்பு`. One sentence is still opaque in the scan and was not rewritten: "அவர் முன் கோபி." The wife is later named பங்கஜம். `validate_mmd.py` is clean, about 3.1 pages. Proof-read against the printed page before sign-off.
+
+2026-11-20 intake. Word files staged under `_drafts/`, converted with pandoc, hand-cleaned into MMD. Lint is clean (0 errors). Bylines were not in the files except the editorial, which is signed மு. முத்துஜோதி. The others use the standing series author: வெ. வானதி, இரா. கௌரிசங்கர், கு. திருமுருகன், ஏ. ஹரிஹரன், க. குமாரவேல். The கலை file's Word account name is Elamukhilan, so confirm கு. திருமுருகன்.
+
+- `02-thirukkural`: doc title "இயல்வது கரவவல்" corrected to the ஆத்திசூடி line இயல்வது கரவேல். About 1.3 pages; the section budget is 4–5, so this draft is short.
+- `04-sangailakkiyam` is a draft. The English medical disclaimer at the end of the docx was dropped. Quoted lines are the fragments in the draft, not full verses checked against an edition. No pictures.
+- `05-kalai` stops after நாகரம். திராவிடம் and வேசரம் are only in the comparison list. `05-nagara-diagram.jpeg` is labeled in English. `05-lingaraja.jpeg` carries a Clear IAS watermark. `05-jagannath.jpeg` and `05-somnath.jpeg` are very small files. About 1.7 pages.
+- `07-ozhukkam` is part 1. It names the rule (boil until two of three parts remain, add a pinch of cleaned சுக்கு) and defers why, how to clean சுக்கு, and the science to the next issue. About 1.6 pages.
+- `10-activities` is a draft. Every photo from the docx is in, so the estimate is about 5.9 pages against a 2–3 page budget. `10-health-check-01.jpeg` has a Google Maps location sticker that should be cropped before this leaves draft. "zoom தளம்" was written as மெய்நிகர் தளம், matching Issue 03.
+- `09-iyarkai` (2026-11-30). Photo page, same shape as Issue 03: one picture and a short note. Place facts are the lines supplied with the photo. "83.7 ft" written as 83.7 அடி. No author was named, so the byline is தொகுப்பு: ஆசிரியர் குழு. Image is `09-athirappilly.jpeg`, type `banner-full`, because the frame is 3:2 and a 75mm banner crop would cut the cliff. The attached file is 1900×1267; the original was 6000×4000 and was downscaled on receipt. About 0.5 pages.
+- `08-manam` (2026-11-29). Same series, not the continuation Part 2 promised. Issue 03 already printed பகுதி 2 (மனம் எனும் ஏணி) and closed by promising the difference between மனம் and உள்ளம். This file titles itself இரண்டாம் பாகம், repeats Part 2's three topics as a bare list (பகுத்தறிவு, பேயும் ஏணியும், ராமானுஜம்), and then writes new material: பரோபகாரம் and சத்துவிசாரம். மனமும் உள்ளமும் is not in the draft. Unsigned; byline is the series author ம. அபிராமி. "மண் — மனம் — மனிதன்" restored to மன், as Issue 02 corrected it. இதாழ் → இதழ், அதுத்த → அடுத்த, வள்ளலா → வள்ளலார். Verse lines not checked against an edition. About 2.9 pages; the section budget is 2. Subtitle names the new subject and does not say பகுதி 2 or பகுதி 3.
+
+Still not received: நூல் மதிப்புரை and அடுத்த இதழில். The promised மனம் / உள்ளம் contrast is still open. Cover is in: `images/cover-image.jpeg`, 1600×2400, md5-distinct from Issues 02 and 03. The corner mark was removed on 2026-11-30. The attached copy had been reduced to 1267×1900; intake used the matching full-size file.
 
 ---
 
@@ -67,7 +82,7 @@ Carry-over lessons from Issue 03: cover image must differ from Issue 03's (`md5`
 
 | # | Step | What to check | Status |
 |---|---|---|---|
-| C1 | Cover image | `images/cover-image.jpeg`, portrait, ≥ ~1600×2200 px; **not a copy of a previous issue's cover** (Issue 02's was byte-identical to Issue 01's until caught — compare with `md5`) | ⬜ |
+| C1 | Cover image | `images/cover-image.jpeg`, portrait, ≥ ~1600×2200 px; **not a copy of a previous issue's cover** (Issue 02's was byte-identical to Issue 01's until caught — compare with `md5`) | ✅ 1600×2400, md5-distinct |
 | C2 | Author/subject portraits | use `type="portrait"` (45mm, no border) — never `half` | ⬜ |
 | C3 | Artifact/diagram photos | `type="half"` (80mm centered) | ⬜ |
 | C4 | Two images in a row | alternate `float` / `float-left`; never two same-side floats back to back | ⬜ |
