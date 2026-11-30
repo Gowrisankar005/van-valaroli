@@ -17,7 +17,7 @@
     {"file": "03-sirukathai.md",       "section_name": "சிறுகதை",             "topic_title": "ஆலமரத்துச் சாமியார்"},
     {"file": "04-sangailakkiyam.md",   "section_name": "சங்க இலக்கியம்",      "topic_title": "பெருந்தண் சண்பகம்"},
     {"file": "05-kalai.md",            "section_name": "தமிழகக் கலைகள்",      "topic_title": "மரக்கோவிலிலிருந்து கற்றளி வரை"},
-    {"file": "06-nool-mathippurai.md", "section_name": "நூல் மதிப்புரை",      "topic_title": "(TBD)"},
+    {"file": "06-nool-mathippurai.md", "section_name": "நூல் மதிப்புரை",      "topic_title": "ரசவாதி"},
     {"file": "07-ozhukkam.md",         "section_name": "ஓர் ஒழுக்கம்",        "topic_title": "வெந்நீர் அருந்தல்"},
     {"file": "08-manam.md",            "section_name": "மனம் தொடர்",          "topic_title": "மனம் என்னும் மந்திரச் சாவி"},
     {"file": "09-iyarkai.md",          "section_name": "இயற்கை தரும் இன்பம்", "topic_title": "அதிரப்பள்ளி அருவி"},
@@ -31,5 +31,5 @@
     "email":     "vallalararanilayampdm@gmail.com"
   },
 
-  "_notes": "04-sangailakkiyam final copy is in. The opening names குறிஞ்சிப்பாட்டு 75; that sentence is an editor addition and is not in the Word file. Page proof is still open. 10-activities subtitle is அக்டோபர்-நவம்பர் 2026. Open: ask குமாரவேல் whether both poosam days had அன்னதானம். 08-manam is in; it does not contain the promised மனமும் உள்ளமும் contrast. Still waiting: 06 நூல் மதிப்புரை, 11 closing. 09 இயற்கை is அதிரப்பள்ளி அருவி. Cover is images/cover-image.jpeg. Cover teasers are built from topic_title. Next issue is தை 2027 because the release after 1 டிசம்பர் 2026 is 1 பிப்ரவரி 2027. தொகுப்பாசிரியர்கள் and default masthead logos come from magazine-toolkit/magazine_defaults.json."
+  "_notes": "05-kalai describes நாகரம் and defers திராவிடம் and வேசரம் to the next issue. That closing line is not in the Word file. 04-sangailakkiyam final copy is in. The opening names குறிஞ்சிப்பாட்டு 75; that sentence is an editor addition and is not in the Word file. Page proof is still open. 10-activities subtitle is அக்டோபர்-நவம்பர் 2026. Open: ask குமாரவேல் whether both poosam days had அன்னதானம். 08-manam is in as பகுதி 3. The மனம் / உள்ளம் contrast is set aside. 06 நூல் மதிப்புரை is in: ரசவாதி, ஆசிரியர் குழு. Author spelling follows the cover in hand (பாலோ கொயலோ). The quoted 'world will help' line was not checked against the Tamil pages. Proof is still open. 11-closing intake is done; reader quotes are not in yet. Page proof is still open. 09 இயற்கை is அதிரப்பள்ளி அருவி. Cover is images/cover-image.jpeg. Cover teasers are built from topic_title. Next issue is தை 2027 because the release after 1 டிசம்பர் 2026 is 1 பிப்ரவரி 2027. தொகுப்பாசிரியர்கள் and default masthead logos come from magazine-toolkit/magazine_defaults.json."
 }
