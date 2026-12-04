@@ -117,6 +117,7 @@ A `:::image` directive with `src` and `caption` attributes. Optional `type` sele
 | `banner-full` | Full width, the photo's own height, no crop | A full-width photo that is not a wide panorama |
 | `half` | 80mm centered, no border | Diagrams, single objects, artifact/figurine photos |
 | `portrait` | 45mm centered, no border | A single author/subject portrait at an article's top, before the lead paragraph |
+| `portrait-left` | 45mm wide, floated left, uncropped; text wraps on the right | A tall subject image (book cover) that `float-left` would crop to landscape |
 
 **Never put two consecutive `float` (or two consecutive `float-left`) images back to back with only a short paragraph between them** — the paragraph gets squeezed into a narrow ragged column between the stacked floats. Alternate `float` / `float-left`, or separate them with enough body text / a `half` image to clear the float before the next one starts.
 

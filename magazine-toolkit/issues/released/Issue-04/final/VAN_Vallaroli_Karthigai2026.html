@@ -1,0 +1,3336 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>வான் வளரொளி இதழ் — கார்த்திகை 2026 — இதழ் 4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+  /* ── CSS Custom Properties (Theme System) ──────────────────── */
+  :root {
+    /* Theme-aware colors */
+    --van-primary:    #8DC63F;   /* subheadings, accents */
+    --van-deep:       #2d7a3e;   /* page headers, page numbers */
+    --van-dark:       #6BA82F;   /* TOC borders, box borders */
+    --van-gold:       #D4AF37;   /* decorative accents, rules */
+    --van-deepest:    #0a2616;   /* masthead darkest gradient stop */
+    --van-deeper:     #0d3320;   /* masthead dark gradient stop */
+    --van-brown:      #8b6f47;   /* corner motifs */
+    /* Theme-aware — element backgrounds & text-on-dark */
+    --van-bg-light:            #f4fbe8;
+    --van-bg-gradient-start:   #f0f7e6;
+    --van-bg-gradient-end:     #e8f5d0;
+    --van-text-on-dark:        #fff8e8;
+    /* Fixed colors */
+    --body-text:      #2B2B2B;
+    --subtle-text:    #666666;
+    --page-bg-top:    #fffef5;
+    --page-bg-bottom: #fef9f2;
+  }
+
+  /* ── Theme: மயில் நிறம் (Peacock) ──────────────────────────── */
+  [data-theme="peacock"] {
+    --van-primary:  #00A896;
+    --van-deep:     #006B5E;
+    --van-dark:     #007F72;
+    --van-gold:     #C8A020;
+    --van-deepest:  #003830;
+    --van-deeper:   #004840;
+  
+    --van-bg-light:            #e4f8f5;
+    --van-bg-gradient-start:   #d4f0eb;
+    --van-bg-gradient-end:     #b8e8e0;
+    --van-text-on-dark:        #f0fff8;
+    --page-bg-top:             #f5fffe;
+    --page-bg-bottom:          #edfaf8;
+  }
+
+  /* ── Theme: ஆழிநீலம் (Royal Blue) ──────────────────────────── */
+  [data-theme="blue"] {
+    --van-primary:  #1A6BB5;
+    --van-deep:     #0D4A80;
+    --van-dark:     #1A5E9A;
+    --van-gold:     #D4AF37;
+    --van-deepest:  #071A30;
+    --van-deeper:   #0C2545;
+  
+    --van-bg-light:            #e8f0fb;
+    --van-bg-gradient-start:   #dce8f8;
+    --van-bg-gradient-end:     #c8d8f4;
+    --van-text-on-dark:        #f0f6ff;
+    --page-bg-top:             #f8faff;
+    --page-bg-bottom:          #f2f6fe;
+  }
+
+  /* ── Theme: மண்ணிறம் (Terracotta) ──────────────────────────── */
+  [data-theme="terracotta"] {
+    --van-primary:  #B85C38;
+    --van-deep:     #7A3218;
+    --van-dark:     #A04830;
+    --van-gold:     #C87941;
+    --van-deepest:  #3A1208;
+    --van-deeper:   #4A1A0A;
+  
+    --van-bg-light:            #fce8e0;
+    --van-bg-gradient-start:   #f8ddd2;
+    --van-bg-gradient-end:     #f0c8b8;
+    --van-text-on-dark:        #fff3ee;
+    --page-bg-top:             #fffaf8;
+    --page-bg-bottom:          #fff4f0;
+  }
+
+  /* ── Theme: குங்குமம் (Saffron) ─────────────────────────────── */
+  [data-theme="saffron"] {
+    --van-primary:  #D4851A;
+    --van-deep:     #8B5500;
+    --van-dark:     #B8720F;
+    --van-gold:     #E8B94B;
+    --van-deepest:  #3B2000;
+    --van-deeper:   #4D2B00;
+  
+    --van-bg-light:            #fef3d8;
+    --van-bg-gradient-start:   #fdecc4;
+    --van-bg-gradient-end:     #fbe2a0;
+    --van-text-on-dark:        #fff8e8;
+    --page-bg-top:             #fffdf5;
+    --page-bg-bottom:          #fff9e8;
+  }
+
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Tamil', serif;
+      background: #c8bfb0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    .cover {
+      width: 210mm;
+      height: 297mm;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 4px 8px rgba(0,0,0,0.15),
+        0 12px 30px rgba(0,0,0,0.28),
+        0 30px 70px rgba(0,0,0,0.22);
+    }
+
+    .cover-image {
+      position: absolute;
+      inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 38%;
+      z-index: 1;
+    }
+
+    .glossy {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,
+        rgba(255,255,255,0.38) 0%,
+        rgba(255,255,255,0.10) 25%,
+        transparent 50%,
+        rgba(255,255,255,0.05) 75%,
+        rgba(255,255,255,0.18) 100%
+      );
+      pointer-events: none;
+      z-index: 50;
+      mix-blend-mode: overlay;
+      border-radius: 3px;
+    }
+
+    .border-frame {
+      position: absolute; inset: 4.5mm;
+      border: 0.6pt solid color-mix(in srgb, var(--van-gold) 42%, transparent);
+      pointer-events: none; z-index: 55;
+    }
+
+    .corner {
+      position: absolute; font-size: 11pt;
+      color: var(--van-gold); opacity: 0.55;
+      z-index: 56; pointer-events: none; line-height: 1;
+    }
+
+    .c-tl { top: 6mm;    left: 7mm;   }
+
+    .c-tr { top: 6mm;    right: 7mm;  }
+
+    .c-bl { bottom: 6mm; left: 7mm;   }
+
+    .c-br { bottom: 6mm; right: 7mm;  }
+
+    .masthead {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 26%;
+      background: linear-gradient(180deg,
+        color-mix(in srgb, var(--van-deepest) 78%, transparent) 0%,
+        color-mix(in srgb, var(--van-deeper)  74%, transparent) 60%,
+        color-mix(in srgb, var(--van-deeper)  45%, transparent) 82%,
+        transparent 100%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6mm 12mm 5mm;
+    }
+
+    .org-name {
+      font-size: 8pt; font-weight: 600;
+      color: var(--van-gold); letter-spacing: 2px;
+      opacity: 0.85; margin-bottom: 0.5mm;
+    }
+
+    .org-vazangum {
+      font-size: 8pt; font-weight: 600;
+      color: color-mix(in srgb, var(--van-gold) 65%, transparent);
+      letter-spacing: 2px; margin-bottom: 3mm;
+    }
+
+    .gold-rule {
+      width: 35mm; height: 0.75px;
+      background: linear-gradient(90deg, transparent, var(--van-gold), transparent);
+      opacity: 0.50; margin-bottom: 3.5mm;
+    }
+
+    .mag-name-main {
+      font-size: 36pt; font-weight: 900;
+      color: var(--van-text-on-dark);
+      line-height: 1.0; letter-spacing: 1px;
+      text-align: center;
+      text-shadow:
+        0 1px 3px rgba(0,0,0,0.50),
+        0 0 30px color-mix(in srgb, var(--van-gold) 18%, transparent);
+      margin-bottom: 2mm;
+    }
+
+    .tagline {
+      font-size: 8pt; font-weight: 400;
+      color: color-mix(in srgb, var(--van-gold) 72%, transparent);
+      letter-spacing: 0.3px;
+      text-align: center;
+      margin-bottom: 3.5mm;
+    }
+
+    .issue-row {
+      display: flex; align-items: center; gap: 2.5mm;
+    }
+
+    .pill {
+      border: 0.85pt solid rgba(255,248,232,0.45);
+      border-radius: 20px;
+      padding: 1.2mm 4.5mm;
+      font-size: 8pt; font-weight: 600;
+      color: var(--van-text-on-dark);
+      background: rgba(255,248,232,0.08);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .pill-special {
+      border-color: rgba(255,248,232,0.60);
+      color: var(--van-text-on-dark);
+      background: rgba(255,248,232,0.12);
+      font-weight: 700;
+    }
+    /* ── Cover logo row ── */
+    /* ── Cover org-row: logos flanking the org-name text ── */
+    .cover-org-text .org-vazangum { margin-bottom: 0; }  /* no gap inside aligned row */
+    .cover-org-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4mm;
+      width: 100%;
+      margin-bottom: 2mm;
+    }
+    .cover-org-text {
+      text-align: center;
+      flex: 0 0 auto;
+    }
+    .cover-logo-left, .cover-logo-right {
+      height:     14mm;
+      max-height: 14mm;
+      width:      auto;
+      max-width:  40mm;
+      flex-shrink: 0;
+      align-self: center;
+      object-fit: contain;
+      opacity: 0.92;
+    }
+
+
+
+    .quote-float {
+      position: absolute; top: 25%;
+      left: 0; right: 0;
+      display: flex; flex-direction: column;
+      align-items: center; padding: 0 18mm;
+      z-index: 25;
+    }
+
+    .quote-text {
+      font-size: 10pt; font-style: italic; font-weight: 600;
+      color: rgba(255,255,255,0.92); text-align: center;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.75), 0 2px 10px rgba(0,0,0,0.55);
+      line-height: 1.5;
+    }
+
+    .quote-attr {
+      font-size: 9pt; font-weight: 700;
+      color: var(--van-gold); margin-top: 2mm;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.80), 0 0 8px rgba(0,0,0,0.60);
+      letter-spacing: 0.5px;
+    }
+
+    .bottom-band {
+      position: absolute;
+      bottom: 0; left: 0; right: 0; height: 29%;
+      background: linear-gradient(0deg,
+        color-mix(in srgb, var(--van-deepest) 78%, transparent) 0%,
+        color-mix(in srgb, var(--van-deepest) 70%, transparent) 50%,
+        transparent 100%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 10mm 6mm; z-index: 30;
+    }
+
+    .teasers-label {
+      font-size: 7pt; font-weight: 700;
+      color: var(--van-gold); letter-spacing: 3.5px;
+      margin-bottom: 2.5mm; opacity: 0.85;
+    }
+
+    .teasers {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.8mm 8mm; margin-bottom: 4.5mm;
+    }
+
+    .teaser-item {
+      display: flex; align-items: baseline; gap: 2mm;
+    }
+
+    .teaser-dot {
+      color: var(--van-primary); font-size: 6.5pt;
+      flex-shrink: 0; font-weight: 900;
+    }
+
+    .teaser-text {
+      font-size: 8.5pt; font-weight: 600;
+      color: rgba(255,255,255,0.85); line-height: 1.35;
+    }
+
+    .publisher-row {
+      display: flex; align-items: center;
+      justify-content: center; gap: 4mm;
+      padding-top: 3mm;
+      border-top: 0.5pt solid color-mix(in srgb, var(--van-gold) 28%, transparent);
+    }
+
+    .publisher-name {
+      font-size: 7.5pt; font-weight: 700;
+      color: rgba(255,255,255,0.65);
+    }
+
+    .van-seal {
+      width: 9mm; height: 9mm;
+      object-fit: contain; opacity: 0.78; flex-shrink: 0;
+    }
+
+    .publisher-url {
+      font-size: 7pt; color: rgba(255,255,255,0.38);
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, var(--page-bg-top) 0%, var(--page-bg-bottom) 100%);
+      position: relative;
+      border-radius: 3px;
+      box-shadow:
+        0 2px 4px rgba(0,0,0,0.06),
+        0 8px 20px rgba(0,0,0,0.13),
+        0 20px 50px rgba(0,0,0,0.10);
+      margin-bottom: 30px;
+    }
+
+    .corner-tl, .corner-br {
+      position: absolute; font-size: 13pt;
+      color: var(--van-brown); opacity: 0.28;
+      z-index: 5; pointer-events: none;
+    }
+
+    .corner-tl { top: 3.5mm; left: 4.5mm; }
+
+    .corner-br { bottom: 3.5mm; right: 4.5mm; }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4mm 14mm 3.5mm;
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 14mm; right: 14mm;
+      height: 1.5px;
+      background: linear-gradient(90deg,
+        transparent, var(--van-primary) 20%, var(--van-gold) 50%, var(--van-primary) 80%, transparent);
+    }
+
+    .page-header .section-name,
+    .page-header .mag-name {
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--van-deep);
+      letter-spacing: 0.4px;
+    }
+
+    /* ── Header logos: VAN logo left, magazine logo right ── */
+    .header-logo-left,
+    .header-logo-right {
+      height:     6.5mm;
+      max-height: 6.5mm;
+      width:      auto;
+      max-width:  22mm;        /* prevents very wide logos breaking layout */
+      flex-shrink: 0;
+      align-self: center;
+      object-fit: contain;
+    }
+
+    .content-area {
+      padding: 5mm 14mm 3mm;
+      position: relative;
+      z-index: 10;
+      flex: 1;
+    }
+
+    .toc-header {
+      text-align: center;
+      margin-bottom: 5mm;
+    }
+
+    .toc-title {
+      font-size: 24pt;
+      font-weight: 900;
+      color: var(--van-dark);
+      line-height: 1.1;
+      margin-bottom: 2mm;
+    }
+
+    .toc-subtitle {
+      font-size: 9pt;
+      color: var(--van-gold);
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 3mm;
+    }
+
+    .toc-underline {
+      width: 55mm;
+      height: 2px;
+      margin: 0 auto 2.5mm;
+      background: linear-gradient(90deg,
+        transparent, var(--van-primary) 30%, var(--van-gold) 50%, var(--van-primary) 70%, transparent);
+    }
+
+    .issue-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3mm;
+      background: linear-gradient(135deg, var(--van-deepest) 0%, var(--van-deeper) 100%);
+      border-radius: 3px;
+      padding: 3mm 8mm;
+      margin-bottom: 5mm;
+    }
+
+    .issue-banner .mag-logo-sm {
+      width: 10mm; height: 10mm;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      opacity: 0.90;
+    }
+
+    .issue-banner .banner-text {
+      text-align: center;
+    }
+
+    .issue-banner .banner-title {
+      font-size: 12pt; font-weight: 900;
+      color: var(--van-text-on-dark); line-height: 1.1;
+    }
+
+    .issue-banner .banner-sub {
+      font-size: 7.5pt; font-weight: 600;
+      color: color-mix(in srgb, var(--van-gold) 80%, transparent);
+      letter-spacing: 0.5px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .toc-row {
+      display: flex;
+      align-items: center;
+      padding: 2.8mm 0;
+      border-bottom: 0.5pt solid color-mix(in srgb, var(--van-primary) 12%, transparent);
+      position: relative;
+    }
+
+    .toc-row.row-alt {
+      background: color-mix(in srgb, var(--van-gold) 3%, transparent);
+    }
+
+    .toc-accent {
+      width: 3pt;
+      height: 100%;
+      min-height: 10mm;
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-right: 3.5mm;
+      align-self: stretch;
+    }
+
+    .toc-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toc-section {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #2B2B2B;
+      line-height: 1.3;
+    }
+
+    .toc-desc {
+      font-size: 8.5pt;
+      font-weight: 400;
+      color: #888;
+      line-height: 1.3;
+      margin-top: 0.5mm;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toc-dots {
+      flex: 1;
+      min-width: 5mm;
+      max-width: 20mm;
+      height: 1pt;
+      border-bottom: 1pt dotted color-mix(in srgb, var(--van-primary) 35%, transparent);
+      margin: 0 3mm;
+      align-self: center;
+      margin-bottom: 4mm;
+    }
+
+    .toc-page {
+      font-size: 12pt;
+      font-weight: 700;
+      flex-shrink: 0;
+      width: 8mm;
+      text-align: right;
+      line-height: 1;
+    }
+
+    .toc-quote {
+      text-align: center;
+      margin-top: 5mm;
+      padding: 3.5mm 10mm;
+      border-top: 0.5pt solid color-mix(in srgb, var(--van-gold) 25%, transparent);
+      border-bottom: 0.5pt solid color-mix(in srgb, var(--van-gold) 25%, transparent);
+    }
+
+    .toc-quote .q-text {
+      font-size: 10pt;
+      font-style: italic;
+      font-weight: 600;
+      color: #2B2B2B;
+      line-height: 1.6;
+    }
+
+    .toc-quote .q-text::before {
+      content: '❝ ';
+      color: var(--van-gold);
+      font-style: normal;
+      font-size: 13pt;
+      vertical-align: -1px;
+    }
+
+    .toc-quote .q-attr {
+      font-size: 8.5pt;
+      color: var(--van-dark);
+      font-weight: 600;
+      margin-top: 1.5mm;
+    }
+
+    .page-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3mm 14mm 4.5mm;
+      margin-top: auto;
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .page-footer::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 14mm; right: 14mm;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent, var(--van-primary) 20%, var(--van-gold) 50%, var(--van-primary) 80%, transparent);
+    }
+
+    .page-footer .issue-info { font-size: 8pt; color: #999; }
+
+    .page-footer .page-number {
+      font-size: 11pt; font-weight: 700; color: var(--van-deep);
+    }
+
+    .page-footer .van-logo-footer {
+      width: 9mm; height: 9mm;
+      object-fit: contain; opacity: 0.70;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3mm;
+      padding-bottom: 2mm;
+    }
+
+    .section-header .topic-title {
+      font-size: 26pt;
+      font-weight: 900;
+      color: var(--van-deep);
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      margin-bottom: 2.5mm;
+    }
+    /* Optional second line under title (e.g. பகுதி 1) — smaller, not shouting */
+    .section-header .topic-subtitle {
+      font-size: 12pt;
+      font-weight: 600;
+      color: var(--van-deep);
+      opacity: 0.85;
+      letter-spacing: 0.4px;
+      line-height: 1.35;
+      margin: -1mm 0 2.5mm 0;
+    }
+
+    .section-header .section-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 2.5mm;
+    }
+
+    .section-header .lotus-icon {
+      font-size: 11pt;
+      color: var(--van-gold);
+      opacity: 0.85;
+      font-style: normal;
+    }
+
+    .section-header .section-label {
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--van-gold);
+    }
+
+    .section-header .title-underline {
+      width: 65mm;
+      margin: 0 auto 3mm;
+      height: 2px;
+      background: linear-gradient(90deg,
+        transparent, var(--van-primary) 30%, var(--van-gold) 50%, var(--van-primary) 70%, transparent);
+    }
+
+    .section-divider {
+      text-align: center;
+      font-size: 10pt;
+      color: var(--van-gold);
+      opacity: 0.80;
+      margin-bottom: 3mm;
+      letter-spacing: 8px;
+    }
+
+    .body-text {
+      font-size: 12pt;
+      color: #2B2B2B;
+      line-height: 1.65;
+      text-align: justify;
+    }
+
+    .body-text p { margin-bottom: 3.5mm; }
+
+    .salutation {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #2B2B2B;
+      margin-bottom: 1.5mm;
+      line-height: 1.5;
+    }
+
+    .sal-initial {
+      font-size: 15pt;
+      font-weight: 700;
+      color: var(--van-dark);
+      line-height: 1;
+    }
+
+    .first-para { text-indent: 5mm; }
+
+    .subhead {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: var(--van-deep);
+      margin: 4mm 0 2mm;
+      padding-left: 3.5mm;
+      border-left: 3pt solid var(--van-primary);
+      line-height: 1.4;
+      clear: both;
+    }
+
+    /* Poem / kural block: centre the unit on the page, but keep every
+       verse line left-aligned to the same start (do NOT centre each line).
+       Each .verse-line is a block so lines share one left edge. */
+    .slim-quote {
+      display: flex;
+      justify-content: center;   /* centres the poem unit on the page */
+      text-align: left;          /* do not centre individual lines */
+      margin: 6mm 10mm;
+      padding: 5mm 6mm;
+      border-top: 1.5pt solid color-mix(in srgb, var(--van-gold) 65%, transparent);
+      border-bottom: 1.5pt solid color-mix(in srgb, var(--van-gold) 65%, transparent);
+      background: color-mix(in srgb, var(--van-gold) 5%, transparent);
+      border-radius: 2px;
+    }
+
+    .slim-quote .quote-text {
+      display: inline-block;
+      text-align: left;
+      max-width: 100%;
+      font-size: 14pt;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--van-deep);
+      line-height: 1.75;
+      text-shadow: none;
+      word-spacing: normal;
+      letter-spacing: normal;
+      overflow-wrap: normal;
+      word-break: normal;
+      hyphens: none;
+    }
+
+    .slim-quote .verse-line {
+      display: block;
+      text-align: left;
+      text-align-last: left;
+      white-space: normal;
+    }
+    .slim-quote .quote-text::before {
+      content: '❝ ';
+      color: var(--van-gold);
+      font-style: normal;
+      font-size: 16pt;
+      vertical-align: -3px;
+    }
+    .slim-quote .quote-text::after {
+      content: ' ❞';
+      color: var(--van-gold);
+      font-style: normal;
+      font-size: 16pt;
+      vertical-align: -3px;
+    }
+
+    /* Poem / kural citation — end of last verse line, smaller than verse */
+    /* e.g.  …உயிரினும் ஓம்பப் படும்.  — திருக்குறள்   (9pt on line 2)   */
+    .slim-quote .quote-cite,
+    .slim-quote .quote-source {
+      display: inline;
+      font-size: 9pt;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--van-deep);
+      opacity: 0.88;
+      letter-spacing: 0.15px;
+      white-space: nowrap;
+      margin-left: 0.35em;
+      vertical-align: baseline;
+    }
+
+    /* ── Auto-compact when two quotes are adjacent ── */
+    .slim-quote + .slim-quote {
+      margin-top: 2mm;           /* reduce gap between consecutive quotes */
+      padding-top: 3mm;
+      padding-bottom: 3mm;
+    }
+    .slim-quote + .slim-quote .quote-text { font-size: 12.5pt; }
+    .slim-quote + .slim-quote .quote-text::before,
+    .slim-quote + .slim-quote .quote-text::after { font-size: 14pt; }
+
+    /* ── .slim-quote-compact: inline ornamental quote, minimal footprint ── */
+    /* Usage: <div class="slim-quote slim-quote-compact"> ... </div>          */
+    .slim-quote-compact {
+      margin: 3mm 8mm;
+      padding: 3mm 5mm;
+      font-size: 12pt;
+    }
+    .slim-quote-compact .quote-text { font-size: 12pt; line-height: 1.6; }
+    .slim-quote-compact .quote-text::before,
+    .slim-quote-compact .quote-text::after { font-size: 13pt; }
+    .slim-quote-compact .quote-cite,
+    .slim-quote-compact .quote-source { font-size: 8pt; }
+
+    .highlights-box {
+      background: var(--van-bg-light);
+      border-left: 4pt solid var(--van-dark);
+      border-radius: 0 3px 3px 0;
+      padding: 3.5mm 6mm 3.5mm 5mm;
+      margin: 4mm 0;
+      position: relative;
+    }
+
+    .highlights-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--van-dark), var(--van-primary) 60%, transparent);
+    }
+
+    .highlights-box .box-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: var(--van-deep);
+      margin-bottom: 2mm;
+      padding-bottom: 1.5mm;
+      border-bottom: 0.5pt solid rgba(107,168,47,0.25);
+    }
+
+    .highlights-box ul { list-style: none; padding: 0; }
+
+    .highlights-box ul li {
+      font-size: 11pt;
+      color: #2B2B2B;
+      padding: 1mm 0 1mm 5mm;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .highlights-box ul li::before {
+      content: '❀';
+      position: absolute;
+      left: 0; font-size: 8.5pt; top: 1.5mm;
+    }
+
+    .closing {
+      text-align: center;
+      margin-top: 4mm;          
+      padding-top: 3mm;
+      border-top: 0.5pt solid color-mix(in srgb, var(--van-gold) 35%, transparent);
+    }
+
+    .closing p {
+      font-size: 12pt;
+      color: #2B2B2B;
+      line-height: 1.65;
+      margin-bottom: 3.5mm;
+      font-style: normal;
+      text-align: center;
+    }
+
+    .closing .sign-off {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--van-deep);
+      margin-bottom: 0.5mm;
+      font-style: normal;
+    }
+
+    .closing .sign-name {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--van-deep);
+      margin-bottom: 0.5mm;
+    }
+
+    .closing .sign-title {
+      font-size: 10pt;
+      color: #666;
+      margin-bottom: 0.5mm;
+    }
+
+    .closing .org-name { font-size: 10.5pt; color: #666; }
+
+    .closing .lotus-end {
+      font-size: 18pt;
+      color: var(--van-gold);
+      margin-top: 6mm;
+      margin-bottom: 2mm;
+      opacity: 0.80;
+      text-align: center;
+      letter-spacing: 6px;
+      display: block;
+    }
+
+    .comparison-table {
+      width: 100%;
+      margin: 4mm 0;
+      border-collapse: collapse;
+    }
+
+    .comparison-table th {
+      background: var(--van-dark);
+      color: white;
+      font-size: 11pt;
+      font-weight: 700;
+      padding: 2mm 3mm;
+      text-align: center;
+    }
+
+    .comparison-table td {
+      font-size: 10.5pt;
+      padding: 2mm 3mm;
+      border-bottom: 0.5pt solid #ddd;
+      vertical-align: top;
+    }
+
+    .comparison-table tr:nth-child(even) td {
+      background: #f9f9f5;
+    }
+
+    .numbered-list {
+      margin: 3mm 0;
+      padding-left: 6mm;
+    }
+
+    .numbered-list li {
+      font-size: 11pt;
+      margin-bottom: 2mm;
+      line-height: 1.5;
+    }
+
+    .cover-section {
+      background: #6a6058;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 0;
+    }
+
+    @media print {
+  /* v4.3 fix: let source flexbox layout control height — no max-height override */
+  .page { overflow: hidden !important; }
+  /* content-area fills space between header and footer via flex:1 — no clip needed */
+  .content-area { overflow: hidden !important; }
+  /* footer stays at bottom via margin-top:auto — no position:absolute needed */
+
+      /* ── Root reset ── */
+      html {
+        width: 210mm;
+      }
+      body {
+        background:   none    !important;
+        padding:      0       !important;
+        margin:       0       !important;
+        display:      block   !important;   /* override screen flex layout */
+        width:        210mm   !important;
+      }
+      /* ── Each page = exactly one A4 sheet ── */
+      .cover, .page {
+        width:              210mm   !important;
+        height:             297mm   !important;   /* exact — not min-height */
+        min-height:         unset   !important;
+        margin:             0       !important;
+        box-shadow:         none    !important;
+        border-radius:      0       !important;
+        page-break-after:   always  !important;
+        break-after:        page    !important;
+        page-break-inside:  avoid   !important;
+        break-inside:       avoid   !important;
+        overflow:           hidden  !important;
+      }
+      .glossy { display: none !important; }
+      /* ── Prevent content-area from pushing footer below page boundary ── */
+      .content-area {
+        overflow:   hidden  !important;
+        min-height: unset   !important;
+      }
+      /* ── Cover section: strip screen-only padding/bg to prevent phantom blank page ── */
+      .cover-section {
+        padding:    0       !important;
+        background: none    !important;
+        display:    block   !important;
+        width:      210mm   !important;
+      }
+      /* ── Header logos: keep consistent size in print ── */
+      .header-logo-left, .header-logo-right {
+        height: 6mm !important;
+        width: auto !important;
+      }
+    }
+    @page { size: A4 portrait; margin: 0; }
+
+    .byline {
+      text-align: center;
+      font-size: 9pt;
+      color: var(--van-dark);
+      font-style: italic;
+      font-weight: 600;
+      margin-top: 1mm;
+      margin-bottom: 3mm;
+      letter-spacing: 0.3px;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      min-height: 45mm;
+      background: linear-gradient(135deg, var(--van-bg-gradient-start) 0%, var(--van-bg-gradient-end) 100%);
+      border: 1pt dashed color-mix(in srgb, var(--van-primary) 50%, transparent);
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 4mm 0;
+      color: var(--van-dark);
+      font-size: 9pt;
+      font-style: italic;
+      gap: 2mm;
+    }
+    .img-placeholder .img-icon { font-size: 20pt; opacity: 0.45; }
+    .img-placeholder .img-caption {
+      font-size: 9pt;
+      color: var(--subtle-text);
+      text-align: center;
+      margin-top: 2mm;
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    /* .continuation-banner is now hidden — cont info moved to page-header */
+    .continuation-banner { display: none !important; }
+    .cont-section-name, .cont-page-info { display: none !important; }
+
+    /* ── Continuation tag in page-header (replaces inline banner) ── */
+    .header-cont-tag {
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--van-gold);
+      letter-spacing: 0.3px;
+      opacity: 0.92;
+      padding: 0.5mm 2.5mm;
+      border: 0.75px solid color-mix(in srgb, var(--van-gold) 45%, transparent);
+      border-radius: 3px;
+      white-space: nowrap;
+      margin-left: 2mm;
+    }
+
+    /* ─────────────────────────────────────────────────────────────
+       RESPONSIVE — screen only (print is handled by @media print)
+    ───────────────────────────────────────────────────────────── */
+
+    /* Block all horizontal overflow at root */
+    html, body { overflow-x: hidden; max-width: 100%; }
+
+    /* ── Tablet / small desktop (≤ 880px) ─────────────────────────
+       Pages shrink proportionally — A4 look on wider screens        */
+    @media screen and (max-width: 880px) {
+      .cover {
+        width: min(210mm, 100%);
+        height: auto;
+        aspect-ratio: 210 / 297;
+        overflow: hidden;
+      }
+      .page {
+        width: min(210mm, 100%);
+        min-height: auto;
+      }
+    }
+
+    /* ── Mobile (≤ 600px) ──────────────────────────────────────────
+       True mobile-web layout:
+       · Cover  = full-width proportional hero
+       · Pages  = continuous-scroll sections (no A4 box model)
+       · Zero horizontal overflow                                    */
+    @media screen and (max-width: 600px) {
+
+      /* Edge-to-edge — no body padding on mobile */
+      body           { padding: 0; }
+      .cover-section { padding: 0; overflow: hidden; }
+
+      /* ── COVER ── */
+      /* calc() gives explicit proportional height — more reliable than
+         aspect-ratio with overflow:hidden + absolute children on iOS  */
+      .cover {
+        width: 100%;
+        height: calc(100vw * 297 / 210);
+        border-radius: 0;
+        margin-bottom: 0;
+        overflow: hidden;
+      }
+
+      /* Masthead grows to content height instead of fixed 26% */
+      .masthead { height: auto; padding: 4mm 6mm 3mm; }
+
+      /* Remove decorative spacers — reclaim vertical space */
+      .org-vazangum,
+      .gold-rule     { display: none; }
+
+      .org-name      { margin-bottom: 1mm; letter-spacing: 1px; }
+      .tagline       { margin-bottom: 2mm; }
+
+      /* Title fits in 1–2 lines instead of 3 */
+      .mag-name-main { font-size: clamp(16pt, 5.5vw, 36pt); margin-bottom: 1mm; }
+
+      /* Pills wrap to next line if too wide — no overflow */
+      .issue-row     { flex-wrap: wrap; justify-content: center; gap: 1.5mm; }
+      .pill,
+      .pill-special  { white-space: normal; text-align: center; }
+
+      /* Push floating quote below the taller auto-height masthead */
+      .quote-float             { top: 30%; padding: 0 8mm; }
+      .quote-float .quote-text { font-size: 9pt; }
+      .bottom-band             { padding: 0 5mm 4mm; }
+
+      /* ── INTERIOR PAGES ── */
+      /* Drop the A4 box model — pages become continuous web sections */
+      .page {
+        width: 100%;
+        min-height: unset;
+        border-radius: 0;
+        box-shadow: none;
+        margin-bottom: 0;
+      }
+
+      /* Subtle green rule between sections instead of box shadows */
+      .page + .page { border-top: 3px solid color-mix(in srgb, var(--van-primary) 18%, transparent); }
+
+      /* Page chrome: web-appropriate tight padding */
+      .page-header         { padding: 3mm 4mm; }
+      .page-header::after  { left: 4mm; right: 4mm; }
+      .content-area        { padding: 4mm 4mm 3mm; }
+      .page-footer         { padding: 3mm 4mm 4mm; }
+      .page-footer::before { left: 4mm; right: 4mm; }
+
+      /* Scale display fonts */
+      .section-header .topic-title { font-size: clamp(14pt, 5.5vw, 26pt); }
+      .toc-title                   { font-size: clamp(14pt, 6vw, 24pt); }
+
+      /* Decorative elements: fit narrower content width */
+      .slim-quote                      { margin-left: 4mm; margin-right: 4mm; }
+      .section-header .title-underline { width: 80%; }
+      .toc-underline                   { width: 75%; }
+
+      /* Cover teasers: single column */
+      .teasers  { grid-template-columns: 1fr; gap: 1.5mm; }
+
+      /* TOC: descriptions wrap naturally */
+      .toc-desc { white-space: normal; }
+    }
+  
+
+  /* ── Theme Picker UI (screen only) ──────────────────────────── */
+  #theme-picker {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 9999;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 28px rgba(0,0,0,0.18);
+    padding: 14px 16px;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    min-width: 176px;
+    border: 1.5px solid #e8e0d0;
+  }
+  .tp-label {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #555;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+  }
+  .tp-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tp-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1.5px solid #e0e0e0;
+    background: #fafafa;
+    cursor: pointer;
+    font-size: 10pt;
+    font-family: 'Noto Sans Tamil', sans-serif;
+    color: #333;
+    transition: background 0.15s, border-color 0.15s;
+    text-align: left;
+  }
+  .tp-btn:hover {
+    background: #f0f0f0;
+    border-color: #bbb;
+  }
+  .tp-btn.active {
+    border-color: var(--van-primary);
+    background: rgba(141,198,63,0.08);
+    font-weight: 600;
+  }
+  [data-theme="peacock"]    .tp-btn.active { background: rgba(0,168,150,0.08); }
+  [data-theme="blue"]       .tp-btn.active { background: rgba(26,107,181,0.08); }
+  [data-theme="terracotta"] .tp-btn.active { background: rgba(184,92,56,0.08); }
+  [data-theme="saffron"]    .tp-btn.active { background: rgba(212,133,26,0.08); }
+  .tp-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.12);
+    display: inline-block;
+  }
+  .tp-note {
+    font-size: 8.5pt;
+    color: #c0b8b0;
+    text-align: center;
+    margin-top: 10px;
+  }
+  @media print {
+  /* v4.3 fix: let source flexbox layout control height — no max-height override */
+  .page { overflow: hidden !important; }
+  /* content-area fills space between header and footer via flex:1 — no clip needed */
+  .content-area { overflow: hidden !important; }
+  /* footer stays at bottom via margin-top:auto — no position:absolute needed */
+
+    #theme-picker { display: none !important; }
+  }
+
+    /* ── 1. Author byline — pinned under section title on page 1 only ───── */
+    /* Lives outside .body-text so rebalance never moves it to continuations. */
+    .author-byline {
+      font-size: 11pt;
+      font-weight: 700;
+      color: var(--van-deep);
+      text-align: right;
+      margin: 0 0 3.5mm 0;
+      padding: 0 0 2mm 0;
+      border-top: none;
+      border-bottom: 0.75pt solid color-mix(in srgb, var(--van-primary) 35%, transparent);
+      letter-spacing: 0.3px;
+    }
+
+    /* ── 4. Lead paragraph — article entry point ──────────────────────────── */
+    .lead-para {
+      font-size: 13.5pt;
+      line-height: 1.75;
+      color: #1a1a1a;
+      font-weight: 500;
+      margin-bottom: 4mm;
+      margin-top: 1.5mm;
+    }
+
+  
+    /* ═══════════════════════════════════════════════════════════════
+       ARTICLE IMAGE COMPONENT — four placement modes
+       Usage: <figure class="article-figure img-right">
+                <img src="..." alt="[Tamil alt text]">
+                <figcaption class="img-caption">[Tamil caption]</figcaption>
+              </figure>
+       ═══════════════════════════════════════════════════════════════ */
+
+    /* Base figure */
+    .article-figure {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── Mode 1: Float right — 62mm column, text wraps left ───── */
+    .img-right {
+      float: right;
+      width: 62mm;
+      margin: 1mm 0 5mm 6mm;
+      clear: right;
+    }
+
+    /* ── Mode 2: Float left — 62mm column, text wraps right ───── */
+    .img-left {
+      float: left;
+      width: 62mm;
+      margin: 1mm 6mm 5mm 0;
+      clear: left;
+    }
+
+    /* ── Mode 3: Full banner — 100% content width, no float ───── */
+    .img-banner {
+      display: block;
+      width: 100%;
+      margin: 5mm 0;
+      clear: both;
+    }
+
+    /* ── Mode 4: Half-width centered, no float ─────────────────────
+       Was 100mm with the standard gold-bordered frame — too dominant
+       for a single artifact/diagram photo and the border read as a
+       heavy box around it. Sized down and unframed to match the
+       quieter .img-portrait treatment. */
+    .img-half {
+      display: block;
+      width: 80mm;
+      margin: 4mm auto;
+      clear: both;
+    }
+    .img-half img {
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    /* ── Mode 5: Small centered portrait — 45mm, no border ───────
+       For a single author/subject portrait at an article's top (before
+       the lead paragraph) — smaller and plainer than .img-half so it
+       reads as a quiet identity photo, not a framed illustration. */
+    .img-portrait {
+      display: block;
+      width: 45mm;
+      margin: 3mm auto 5mm;
+      clear: both;
+    }
+    .img-portrait img {
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    /* ── Mode 6: Portrait floated left, uncropped — 45mm wide, text
+       wraps to its right. For a tall subject image (book cover) that
+       .img-left would crop to 60x45mm landscape. */
+    .img-portrait-left {
+      float: left;
+      width: 45mm;
+      margin: 1mm 6mm 3mm 0;
+    }
+    .img-portrait-left img {
+      border: none !important;
+      border-radius: 0 !important;
+      height: auto !important;
+    }
+
+    /* Image itself: maintain aspect ratio, thin gold border */
+    .article-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 0.5pt solid color-mix(in srgb, var(--van-gold) 40%, transparent);
+      border-radius: 2px;
+    }
+
+    /* figcaption inside article-figure uses .img-caption */
+    .article-figure .img-caption {
+      text-align: center;
+    }
+    .img-banner .img-caption,
+    .img-half .img-caption {
+      text-align: center;
+    }
+    .img-right .img-caption,
+    .img-left .img-caption {
+      text-align: left;
+      font-size: 8.5pt;
+    }
+
+    /* Clearfix — ensures text after a float starts below the image */
+    .body-text::after {
+      content: '';
+      display: table;
+      clear: both;
+    }
+
+
+    /* ═══════════════════════════════════════════════════════════
+       IMPRINT PAGE (Page 2) — title / publication details
+    ═══════════════════════════════════════════════════════════ */
+    .page-imprint {
+      display: flex;
+      flex-direction: column;
+    }
+    .imprint-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      padding: 8mm 20mm 4mm;
+      text-align: center;
+    }
+    .imprint-org-label {
+      font-size: 9pt;
+      color: var(--van-deep);
+      letter-spacing: 1px;
+      font-style: italic;
+      margin-bottom: 4mm;
+    }
+    .imprint-mag-name {
+      font-size: 28pt;
+      font-weight: 900;
+      color: var(--van-deep);
+      line-height: 1.1;
+      margin-bottom: 3mm;
+    }
+    .imprint-tagline {
+      font-size: 10pt;
+      color: var(--van-dark);
+      font-style: italic;
+      margin-bottom: 5mm;
+    }
+    .imprint-rule {
+      width: 55mm;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--van-gold), transparent);
+      margin: 4mm auto;
+    }
+    .imprint-logos {
+      display: flex;
+      gap: 14mm;
+      align-items: center;
+      justify-content: center;
+      margin: 5mm 0;
+    }
+    .imprint-logo {
+      height: 32mm;
+      width: auto;
+      max-width: 50mm;
+      object-fit: contain;
+    }
+    .imprint-details {
+      margin-top: 5mm;
+    }
+    .imprint-detail {
+      font-size: 12pt;
+      color: var(--van-deepest);
+      font-weight: 600;
+      line-height: 2.1;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       MASTHEAD / CREDITS PAGE (Page 3) — editorial team
+    ═══════════════════════════════════════════════════════════ */
+    /* Make the content-area a flex column so masthead-grid can stretch */
+    .page-masthead .content-area {
+      display: flex;
+      flex-direction: column;
+    }
+    /* ── Masthead/Credits grid — fills full content-area height ── */
+    .masthead-grid {
+      display: grid;
+      grid-template-columns: 46% 50%;
+      gap: 4%;
+      flex: 1;                 /* fills the flex content-area */
+      align-items: stretch;    /* both columns stretch to full height */
+    }
+
+    /* ── Left: green card fills full column height ── */
+    .masthead-card {
+      background: var(--van-deepest);
+      border-radius: 8px;
+      padding: 6mm 6mm 6mm;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+    .masthead-card-title {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--van-gold);
+      text-align: center;
+      letter-spacing: 0.5px;
+      margin-bottom: 2mm;
+      flex-shrink: 0;
+    }
+    .masthead-card-divider {
+      height: 1px;
+      background: color-mix(in srgb, var(--van-gold) 45%, transparent);
+      margin: 3mm 0;
+      flex-shrink: 0;
+    }
+    /* Equal-weight role blocks — same rhythm for every name */
+    .masthead-roles {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      flex: 1 1 auto;
+      gap: 0;
+      min-height: 0;
+    }
+    .masthead-role-block {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2.5mm 0;
+    }
+    .masthead-role-label {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--van-gold);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin: 0 0 1.2mm 0;
+      opacity: 0.9;
+    }
+    /* All primary names — identical size/weight/colour */
+    .masthead-name {
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--van-text-on-dark);
+      margin: 0 0 1mm 0;
+      line-height: 1.35;
+      letter-spacing: 0.2px;
+    }
+    .masthead-contact-heading {
+      font-size: 8pt;
+      font-weight: 700;
+      color: var(--van-gold);
+      letter-spacing: 1px;
+      margin-top: 2mm;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+    /* Secondary lines under a name (title, address) — same for every role */
+    .masthead-contact-text {
+      font-size: 9pt;
+      font-weight: 500;
+      color: rgba(255,255,255,0.82);
+      margin: 0 0 0.4mm 0;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    /* The channel URL is one address. The card is too narrow for 9pt,
+       and break-word was splitting it mid-name. Shrink only this line. */
+    .masthead-contact-text.masthead-url {
+      white-space: nowrap;
+      word-break: normal;
+      overflow-wrap: normal;
+      font-size: 7pt;
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
+    .masthead-card-spacer {
+      display: none; /* equal role spacing replaces the old spacer */
+    }
+
+    /* ── Right: logos on top, editorial board fills space ── */
+    .masthead-board {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;  /* spread content top-to-bottom */
+      /* no height:100% needed — grid stretch gives us full height */
+    }
+    .masthead-board-logos {
+      display: flex;
+      gap: 8mm;
+      justify-content: center;
+      align-items: center;
+      padding: 4mm 0 2mm;
+      flex-shrink: 0;
+    }
+    .masthead-logo {
+      height: 32mm;
+      max-height: 32mm;
+      width: auto;
+      max-width: 50mm;
+      object-fit: contain;
+    }
+    .masthead-board-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .masthead-board-title {
+      font-size: 13pt;
+      font-weight: 800;
+      color: var(--van-deep);
+      margin-bottom: 4mm;
+      text-align: center;
+      border-bottom: 2pt solid color-mix(in srgb, var(--van-gold) 60%, transparent);
+      padding-bottom: 2.5mm;
+      width: 100%;
+    }
+    /* Compiler names match left-card name weight (13pt / 700) */
+    .masthead-board-list {
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--van-deepest);
+      line-height: 2.15;
+      padding-left: 7mm;
+      list-style-type: decimal;
+      width: 100%;
+    }
+    .masthead-board-list li {
+      padding-left: 1mm;
+      margin: 1mm 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       COVER — issue badge (circular gold stamp bottom-right)
+    ═══════════════════════════════════════════════════════════ */
+    .cover-issue-badge {
+      position: absolute;
+      bottom: 9mm;
+      right: 11mm;
+      width: 20mm;
+      height: 20mm;
+      background: radial-gradient(circle at 40% 40%,
+        color-mix(in srgb, var(--van-gold) 100%, white) 0%,
+        var(--van-gold) 55%,
+        color-mix(in srgb, var(--van-gold) 80%, var(--van-deepest)) 100%);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5),
+                  0 0 0 1.5px color-mix(in srgb, var(--van-gold) 50%, white),
+                  0 0 0 3px color-mix(in srgb, var(--van-deepest) 70%, transparent);
+    }
+    .badge-label-top {
+      font-size: 5pt;
+      font-weight: 700;
+      color: var(--van-deepest);
+      letter-spacing: 0.5px;
+      line-height: 1;
+      opacity: 0.75;
+    }
+    .badge-num {
+      font-size: 18pt;
+      font-weight: 900;
+      color: var(--van-deepest);
+      line-height: 1.0;
+    }
+    .badge-label-bot {
+      font-size: 4.5pt;
+      font-weight: 700;
+      color: var(--van-deepest);
+      letter-spacing: 0.3px;
+      line-height: 1;
+      opacity: 0.75;
+    }
+
+    /* keep cover badge within page — position above bottom-band to avoid teaser overlap */
+  .cover { position: relative !important; overflow: hidden !important; }
+  .cover-issue-badge { right: 10mm !important; bottom: calc(29% + 6mm) !important; }
+  /* harmonise lead-para with body text */
+  .lead-para { font-size: 12.5pt !important; line-height: 1.65 !important; }
+  /* issue-banner text always readable on dark background */
+  .issue-badge, .issue-title, .issue-subtitle { color: #fff8e8 !important; }
+  /* larger logos on imprint (page 2) and masthead (page 3) */
+  .imprint-logo { height: 44mm !important; max-width: 65mm !important; }
+  .masthead-logo { height: 44mm !important; max-height: 44mm !important; max-width: 65mm !important; }
+  /* Fix word-spacing in justified Tamil text — prevent stretched inter-word gaps */
+  .body-text p { word-spacing: normal !important; letter-spacing: normal !important; overflow-wrap: anywhere !important; }
+
+  </style>
+
+<style id="fix-html-overrides">
+    /* Center the page number on the printable page — not between the two
+       sibling elements (issue-info + logo), which causes visual mis-centering. */
+    .page-footer { position: relative !important; }
+    .page-footer .page-number {
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        margin: 0 !important;
+        z-index: 5 !important;
+    }
+    /* The logo on the right gets a tiny bottom offset so it sits on the same
+       baseline as the issue-info after we absolute-position the number. */
+    .page-footer .van-logo-footer { flex-shrink: 0; }
+
+    /* ── Body text — reduce to industry-standard 11pt with tighter line-height.
+       Original 12pt + 1.65 LH felt large; magazines typically use 10-11pt for
+       print body text. This also packs ~15% more content per page,
+       eliminating much of the trailing empty space. */
+    .body-text {
+        font-size: 11pt !important;
+        line-height: 1.55 !important;
+    }
+    .body-text p {
+        margin-bottom: 2.5mm !important;
+    }
+    .salutation {
+        font-size: 11pt !important;
+        line-height: 1.4 !important;
+    }
+    /* Subheads and box titles step DOWN proportionally */
+    .subhead {
+        font-size: 12pt !important;
+    }
+    .highlights-box {
+        font-size: 11pt !important;
+    }
+    .highlights-box .box-title {
+        font-size: 11.5pt !important;
+    }
+
+    /* ── Missing corner decorations: add top-right + bottom-left so all
+       four corners carry the kolam motif (matches cover page). */
+    .corner-tr, .corner-bl {
+        position: absolute !important;
+        font-size: 13pt !important;
+        color: var(--van-brown, #8b6f47) !important;
+        opacity: 0.09 !important;
+        z-index: 1 !important;
+        pointer-events: none !important;
+    }
+    .corner-tr { top: 3.5mm !important; right: 4.5mm !important; }
+    .corner-bl { bottom: 3.5mm !important; left: 4.5mm !important; }
+
+    /* ── Slim-quote — REDESIGNED for elegant magazine look.
+       Removed restrictive top/bottom gold lines (felt like a frame).
+       Added subtle LEFT vertical accent bar (typographic anchor without
+       enclosure). Strip background tint for clean white. Better breathing
+       room via increased outer margin, tighter inner padding.
+       Captions/quotes now never overlap with floated images: clear:both.
+
+       Poem alignment: centre the quote *block* on the page, but every
+       verse line shares the same left edge as the first line
+       (.verse-line blocks + text-align:left). Do NOT centre / justify
+       each line (body-text justify must not stretch Tamil in poems). */
+    .slim-quote {
+        display: flex !important;
+        justify-content: center !important;  /* centres the poem unit */
+        margin: 6mm 14mm !important;
+        padding: 2mm 0 2mm 6mm !important;
+        border: none !important;
+        border-left: 2pt solid var(--van-gold, #D4AF37) !important;
+        border-radius: 0 !important;
+        background: none !important;
+        text-align: left !important;         /* never centre verse lines */
+        clear: both !important;              /* never overlap with floats */
+    }
+    .slim-quote .quote-text {
+        display: inline-block !important;
+        text-align: left !important;         /* all lines start at same point */
+        text-align-last: left !important;
+        max-width: 100% !important;
+        font-size: 11pt !important;
+        line-height: 1.55 !important;
+        font-style: italic !important;
+        color: var(--van-deep, #2d7a3e) !important;   /* theme green */
+        text-shadow: none !important;
+        word-spacing: normal !important;
+        letter-spacing: normal !important;
+        overflow-wrap: normal !important;
+        word-break: normal !important;
+        hyphens: none !important;
+    }
+    .slim-quote .verse-line {
+        display: block !important;
+        text-align: left !important;
+        text-align-last: left !important;
+        white-space: normal !important;
+    }
+    .slim-quote .quote-text::before,
+    .slim-quote .quote-text::after {
+        display: none !important;      /* drop the ❝ ❞ marks; left bar is anchor */
+    }
+    .slim-quote .quote-source {
+        font-size: 9pt !important;
+        font-style: normal !important;
+        color: #888 !important;
+        margin-top: 2mm !important;
+        letter-spacing: 0.2px !important;
+    }
+    .slim-quote + .slim-quote { margin-top: 3mm !important; }
+    .slim-quote + .slim-quote .quote-text { font-size: 10.5pt !important; }
+
+    /* ── Image captions — uniform centered alignment.
+       Pre-existing CSS in source had inconsistent alignment per float
+       type. Force ALL captions to center and italic for editorial look. */
+    .img-caption, figure figcaption {
+        text-align: center !important;
+        font-size: 8.5pt !important;
+        color: #666 !important;
+        font-style: italic !important;
+        margin-top: 1mm !important;
+        line-height: 1.3 !important;
+        display: block !important;
+    }
+    /* Floated figures: ensure caption width matches image width */
+    .img-right, .img-left {
+        text-align: center !important;
+    }
+    /* Prevent any quote/paragraph from overlapping a float image */
+    .slim-quote, .highlights-box {
+        clear: both !important;
+    }
+
+    /* ── UNIFORM FLOAT IMAGE SIZING — industry-standard magazine
+       thumbnail. All float images become 60×45mm landscape with
+       object-fit: cover (crops cleanly to fill). Caps the visual
+       footprint so:
+         (a) all float images look CONSISTENT in size
+         (b) body text wraps fully around image (no orphan empty
+             space below)
+         (c) captions are uniform width
+       Portrait sources (lotus flowers, etc.) get center-cropped to
+       a wider landscape view — same as how editorial magazines size
+       their photo thumbnails. */
+    .img-right, .img-left {
+        width: 60mm !important;
+        max-width: 60mm !important;
+    }
+    .img-right {
+        float: right !important;
+        margin: 1mm 0 3mm 6mm !important;
+        shape-margin: 4mm !important;
+    }
+    .img-left {
+        float: left !important;
+        margin: 1mm 6mm 3mm 0 !important;
+        shape-margin: 4mm !important;
+    }
+    .img-right img, .img-left img {
+        width: 60mm !important;
+        height: 45mm !important;
+        object-fit: cover !important;
+        object-position: center !important;
+        border-radius: 1mm !important;
+        display: block !important;
+        margin: 0 !important;
+    }
+
+    /* Banner & half-page images: not floated, keep at intended size
+       but bound height so they never dominate a page. */
+    .img-banner img {
+        max-height: 75mm !important;
+        object-fit: cover !important;
+    }
+    /* banner-full: full content width, height from the photo itself.
+       The 75mm cover crop above is for wide panoramas. A 4:3 frame
+       loses its top and bottom in that slot. */
+    .img-banner.img-banner-full img {
+        max-height: none !important;
+        height: auto !important;
+        object-fit: contain !important;
+    }
+    .img-half img {
+        max-height: 80mm !important;
+        object-fit: contain !important;
+    }
+
+    /* Subhead caption — when an explanatory line follows a subhead,
+       style it as an attached subtitle rather than a regular paragraph. */
+    .subhead-caption {
+        font-size: 10pt !important;
+        color: #666 !important;
+        font-style: italic !important;
+        margin: -2mm 0 4mm 4mm !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Thamarai (Sangam Ilakkiyam) section — alternate image float
+       direction for visual rhythm. Default float is right; every even
+       img-right inside .sangam-section becomes a left float.
+       Implemented via :nth-of-type. */
+    .sangam-section figure.article-figure.img-right:nth-of-type(2n) {
+        float: left !important;
+        margin: 0 6mm 4mm 0 !important;
+    }
+
+    /* Activities page: 2-column image grid for each subsection */
+    .activities-image-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 3mm !important;
+        margin: 3mm 0 4mm !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    .activities-image-grid figure {
+        margin: 0 !important;
+        text-align: center;
+        page-break-inside: avoid !important;
+    }
+    .activities-image-grid img {
+        width: 100% !important;
+        height: 48mm !important;
+        object-fit: cover !important;
+        display: block !important;
+        border-radius: 1.5mm !important;
+        margin: 0 !important;
+        float: none !important;
+    }
+    .activities-image-grid figcaption {
+        font-size: 8pt !important;
+        color: #666 !important;
+        margin-top: 1mm !important;
+        text-align: center !important;
+        line-height: 1.3 !important;
+    }
+    /* Shared caption spans full width under both photos */
+    .activities-image-grid > .activities-grid-caption,
+    .activities-image-grid > figcaption.activities-grid-caption {
+        grid-column: 1 / -1 !important;
+        margin-top: 2mm !important;
+        font-size: 9pt !important;
+        font-weight: 600 !important;
+        color: #444 !important;
+    }
+
+    /* Side-by-side pair for two .img-half images of differing aspect
+       ratio (artifact/portrait photos) — height-capped, width follows
+       naturally, nothing gets cropped. See .activities-image-grid above
+       for the fixed-box variant used for same-shaped event photos. */
+    .image-pair-row {
+        display: flex !important;
+        gap: 4mm !important;
+        justify-content: center !important;
+        align-items: flex-start !important;
+        margin: 4mm 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+    .image-pair-row figure {
+        margin: 0 !important;
+        text-align: center;
+        flex: 0 1 auto !important;
+        max-width: 48% !important;
+    }
+    .image-pair-row img {
+        height: 55mm !important;
+        max-height: 55mm !important;
+        width: auto !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+        display: block !important;
+        margin: 0 auto !important;
+        border: none !important;
+        border-radius: 0 !important;
+        float: none !important;
+    }
+    .image-pair-row figcaption {
+        font-size: 8pt !important;
+        color: #666 !important;
+        margin-top: 1mm !important;
+        text-align: center !important;
+        line-height: 1.3 !important;
+    }
+</style>
+
+</head>
+<body>
+  <!-- COVER ═══════════════════════════════════════════════ -->
+  <div class="cover-section">
+    <div class="cover">
+      <img class="cover-image" src="Images/cover-image.jpeg" alt="">
+      <div class="glossy"></div>
+      <div class="border-frame"></div>
+      <span class="corner c-tl">❈</span>
+      <span class="corner c-tr">❈</span>
+      <span class="corner c-bl">❈</span>
+      <span class="corner c-br">❈</span>
+
+      <!-- MASTHEAD -->
+      <div class="masthead">
+        <!-- Org row: logo | organisation name | logo — all inline -->
+        <div class="cover-org-row">
+          <img class="cover-logo-left" src="Images/van-logo.jpg" alt="VAN">
+          <div class="cover-org-text">
+            <div class="org-name">வள்ளலார் அறநிலையம்</div>
+            <div class="org-vazangum">வழங்கும்</div>
+          </div>
+          <img class="cover-logo-right" src="Images/vallaroli-logo.jpg" alt="வான் வளரொளி">
+        </div>
+        <div class="gold-rule"></div>
+        <div class="mag-name-main">வான் வளரொளி இதழ்</div>
+        <div class="tagline">தாழ்வு எலாம் தவிர்த்துச் சக மிசை அழியா<br>வாழ்வு எனக்கு அளித்த <strong>வளர் ஒளி</strong> மணியே.</div>
+        <div class="issue-row">
+          <span class="pill">இதழ் 4  ·  கார்த்திகை 2026</span>
+          
+        </div>
+      </div>
+
+      <!-- QUOTE -->
+      <div class="quote-float">
+        <div class="quote-text">"எல்லா உயிர்களும் இன்புற்று வாழ்க"</div>
+        <div class="quote-attr">— வள்ளலார்</div>
+      </div>
+
+      <!-- BOTTOM BAND -->
+      <div class="bottom-band">
+        <div class="teasers-label">இந்த இதழில்</div>
+        <div class="teasers">
+          
+          <div class="teaser-item"><span class="teaser-dot">◆</span><span class="teaser-text">தலையங்கம் — அன்பெனும் ஆயுதம்</span></div>
+          
+          <div class="teaser-item"><span class="teaser-dot">◆</span><span class="teaser-text">திருக்குறள் ஆய்வு — இயல்வது கரவேல்</span></div>
+          
+          <div class="teaser-item"><span class="teaser-dot">◆</span><span class="teaser-text">சிறுகதை — ஆலமரத்துச் சாமியார்</span></div>
+          
+          <div class="teaser-item"><span class="teaser-dot">◆</span><span class="teaser-text">சங்க இலக்கியம் — பெருந்தண் சண்பகம்</span></div>
+          
+          <div class="teaser-item"><span class="teaser-dot">◆</span><span class="teaser-text">தமிழகக் கலைகள் — மரக்கோவிலிலிருந்து கற்றளி வரை</span></div>
+          
+          <div class="teaser-item"><span class="teaser-dot">◆</span><span class="teaser-text">நூல் மதிப்புரை — ரசவாதி</span></div>
+          
+        </div>
+        <div class="publisher-row">
+          <span class="publisher-name">பெண்ணாடம் வள்ளலார் அறநிலையம்</span>
+          <img class="van-seal" src="Images/van-logo.jpg" alt="VAN">
+        </div>
+      </div>
+
+      <!-- Issue number badge — circular gold stamp bottom right -->
+      <div class="cover-issue-badge">
+        <span class="badge-label-top">இதழ்</span>
+        <span class="badge-num">4</span>
+        <span class="badge-label-bot">கார்த்திகை</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 — IMPRINT ═══════════════════════════════════════════════ -->
+  <div class="page page-imprint">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+
+    <div class="imprint-content">
+
+      <div class="imprint-org-label">பெண்ணாடம் வள்ளலார் அறநிலையம் வழங்கும்</div>
+
+      <div class="imprint-mag-name">வான் வளரொளி இதழ்</div>
+
+      <div class="imprint-tagline">செந்தமிழில் அறம் வளர்க்கும் அறிவொளி இதழ்</div>
+
+      <div class="imprint-rule"></div>
+
+      <div class="imprint-logos">
+        <img class="imprint-logo" src="Images/van-logo.jpg" alt="வள்ளலார் அறநிலையம்">
+        <img class="imprint-logo" src="Images/vallaroli-logo.jpg" alt="வான் வளரொளி">
+      </div>
+
+      <div class="imprint-rule"></div>
+
+      <div class="imprint-details">
+        <div class="imprint-detail">வான் வளரொளி இதழ் — 4</div>
+        <div class="imprint-detail">திருவள்ளுவர் ஆண்டு 2057 — கார்த்திகை</div>
+        <div class="imprint-detail">[ டிசம்பர் — 2026 ]</div>
+      </div>
+
+    </div>
+
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">2</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- PAGE 3 — CREDITS / MASTHEAD (ஆசிரியர் குழு) ═══════════════════════════ -->
+  <div class="page page-masthead">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span>
+    <span class="corner-bl">❈</span>
+    <span class="corner-br">❈</span>
+
+    <div class="page-header">
+      <img class="header-logo-left" src="Images/van-logo.jpg" alt="VAN">
+      <span class="section-name">ஆசிரியர் குழு</span>
+      <img class="header-logo-right" src="Images/vallaroli-logo.jpg" alt="வான் வளரொளி">
+    </div>
+
+    <div class="content-area">
+      <div class="masthead-grid">
+        <!-- Left: three roles, equal visual weight -->
+        <div class="masthead-card">
+          <div class="masthead-card-title">வான் வளரொளி இதழ்</div>
+          <div class="masthead-card-divider"></div>
+
+          <div class="masthead-roles">
+            
+            <div class="masthead-role-block">
+              <div class="masthead-role-label">பொறுப்பாசிரியர்</div>
+              <div class="masthead-name">தயவு மு. முத்துஜோதி</div>
+              <div class="masthead-contact-text">தலைவர், வள்ளலார் அறநிலையம்</div>
+            </div>
+            
+            <div class="masthead-role-block">
+              <div class="masthead-role-label">வெளியீட்டாளர்</div>
+              <div class="masthead-name">தயவு க. குமாரவேல்</div>
+              <div class="masthead-contact-text">செயலாளர், வள்ளலார் அறநிலையம்</div>
+            </div>
+            
+            <div class="masthead-role-block">
+              <div class="masthead-role-label">பதிப்பாசிரியர்</div>
+              <div class="masthead-name">தயவு இரா. கௌரிசங்கர்</div>
+              
+            </div>
+            
+          </div>
+
+          <div class="masthead-card-divider"></div>
+          <div class="masthead-contact-heading">வலையொளி:</div>
+          <div class="masthead-contact-text masthead-url">https://www.youtube.com/@pennadamvallalararanilayam</div>
+          <div class="masthead-contact-heading">மின்னஞ்சல்:</div>
+          <div class="masthead-contact-text">vallalararanilayampdm@gmail.com</div>
+        </div>
+
+        <!-- Right: logos + தொகுப்பாசிரியர்கள் -->
+        <div class="masthead-board">
+          <div class="masthead-board-logos">
+            
+            <img class="masthead-logo" src="Images/van-logo.jpg" alt="">
+            
+            <img class="masthead-logo" src="Images/vallaroli-logo.jpg" alt="">
+            
+          </div>
+          <div class="masthead-board-main">
+            <div class="masthead-board-title">தொகுப்பாசிரியர்கள்</div>
+            <ol class="masthead-board-list">
+              
+              <li>தயவு வெ. வானதி</li>
+              
+              <li>தயவு கு. திருமுருகன்</li>
+              
+              <li>தயவு ஏ. ஹரிஹரன்</li>
+              
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">3</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  </div>
+
+  <!-- PAGE 4 — TABLE OF CONTENTS ══════════════════════════════════════════ -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">பொருளடக்கம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="issue-banner">
+        <div class="banner-text">
+          <div class="banner-title">இதழ் 4  ·  கார்த்திகை 2026</div>
+          <div class="banner-sub">பெண்ணாடம் வள்ளலார் அறநிலையம்</div>
+        </div>
+      </div>
+      <div class="toc-list">
+        
+        <div class="toc-row">
+          <div class="toc-accent" style="background:#8DC63F;"></div>
+          <div class="toc-content">
+            <div class="toc-section">தலையங்கம்</div>
+            <div class="toc-desc">அன்பெனும் ஆயுதம்</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#8DC63F;">5</div>
+        </div>
+        
+        <div class="toc-row row-alt">
+          <div class="toc-accent" style="background:#D4AF37;"></div>
+          <div class="toc-content">
+            <div class="toc-section">திருக்குறள் ஆய்வு</div>
+            <div class="toc-desc">இயல்வது கரவேல்</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#D4AF37;">7</div>
+        </div>
+        
+        <div class="toc-row">
+          <div class="toc-accent" style="background:#2d7a3e;"></div>
+          <div class="toc-content">
+            <div class="toc-section">சிறுகதை</div>
+            <div class="toc-desc">ஆலமரத்துச் சாமியார்</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#2d7a3e;">9</div>
+        </div>
+        
+        <div class="toc-row row-alt">
+          <div class="toc-accent" style="background:#6BA82F;"></div>
+          <div class="toc-content">
+            <div class="toc-section">சங்க இலக்கியம்</div>
+            <div class="toc-desc">பெருந்தண் சண்பகம்</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#6BA82F;">13</div>
+        </div>
+        
+        <div class="toc-row">
+          <div class="toc-accent" style="background:#8DC63F;"></div>
+          <div class="toc-content">
+            <div class="toc-section">தமிழகக் கலைகள்</div>
+            <div class="toc-desc">மரக்கோவிலிலிருந்து கற்றளி வரை</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#8DC63F;">18</div>
+        </div>
+        
+        <div class="toc-row row-alt">
+          <div class="toc-accent" style="background:#D4AF37;"></div>
+          <div class="toc-content">
+            <div class="toc-section">நூல் மதிப்புரை</div>
+            <div class="toc-desc">ரசவாதி</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#D4AF37;">21</div>
+        </div>
+        
+        <div class="toc-row">
+          <div class="toc-accent" style="background:#2d7a3e;"></div>
+          <div class="toc-content">
+            <div class="toc-section">ஓர் ஒழுக்கம்</div>
+            <div class="toc-desc">வெந்நீர் அருந்தல்</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#2d7a3e;">24</div>
+        </div>
+        
+        <div class="toc-row row-alt">
+          <div class="toc-accent" style="background:#6BA82F;"></div>
+          <div class="toc-content">
+            <div class="toc-section">மனம் தொடர்</div>
+            <div class="toc-desc">மனம் என்னும் மந்திரச் சாவி</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#6BA82F;">26</div>
+        </div>
+        
+        <div class="toc-row">
+          <div class="toc-accent" style="background:#8DC63F;"></div>
+          <div class="toc-content">
+            <div class="toc-section">இயற்கை தரும் இன்பம்</div>
+            <div class="toc-desc">அதிரப்பள்ளி அருவி</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#8DC63F;">29</div>
+        </div>
+        
+        <div class="toc-row row-alt">
+          <div class="toc-accent" style="background:#D4AF37;"></div>
+          <div class="toc-content">
+            <div class="toc-section">அறநிலையச் செய்திகள்</div>
+            <div class="toc-desc">அறநிலைய நிகழ்வுகள் — அக்டோபர்-நவம்பர் 2026</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#D4AF37;">30</div>
+        </div>
+        
+        <div class="toc-row">
+          <div class="toc-accent" style="background:#2d7a3e;"></div>
+          <div class="toc-content">
+            <div class="toc-section">அடுத்த இதழில்</div>
+            <div class="toc-desc">தை 2027 — இதழ் 5</div>
+          </div>
+          <div class="toc-dots"></div>
+          <div class="toc-page" style="color:#2d7a3e;">36</div>
+        </div>
+        
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">4</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- தலையங்கம் — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">தலையங்கம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">அன்பெனும் ஆயுதம்</div>
+        
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">தலையங்கம்</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">மு. முத்துஜோதி</div>
+      <div class="body-text">
+<p class="lead-para">சூரியனை ஒன்பது கோள்கள் சுற்றி வந்தாலும், உயிர்கள் வாழத் தகுதியுள்ள கோளாக நம் பூமி மட்டுமே திகழ்கிறது. கண்ணைக் கவரும் மலைகளும், அருவிகளும், ஆறுகளும், பச்சை வண்ணப் போர்வை போர்த்தியது போன்ற மரஞ்செடி கொடிகள் நிறைந்த காடுகளும், உலக உயிர்கள் நிலைத்து வாழ இயற்கை உணவுகளும் நிறைந்ததாக இந்தப் பூமி ஒன்றுதான் நம் சூரியக் குடும்பத்தில் சொர்க்கமாகத் திகழ்கிறது.</p>
+        <p>இது எல்லா உயிர்களுக்கும் இறைவன் கொடுத்த கொடை என்றாலும், மனிதனுக்கு இது சிறப்பான கொடை என்பதில் ஐயம் இல்லை. ஏனெனில், இந்த இறைக்கொடையின் பெருமையை உணரும் ஆற்றல் அவன் ஒருவனுக்கே இருக்கிறது. இந்த அருட்கொடையை ஈந்தளித்த இறைவனுக்கு நன்றி சொல்லும் தகுதியும் மனிதன் ஒருவனுக்கே உரியது.</p>
+        <p>ஆனால், மனிதன் அவ்வாறு இறைவனுக்கு நன்றி சொல்கிறானா? இதை எத்தனை மனிதர்கள் உணர்ந்து ஒப்புக்கொள்கிறார்கள்? இந்த உலகம் முழுவதும் மனிதனுக்கு மட்டுமே படைக்கப்பட்டது போல் எண்ணி, உலக உயிர்களை அழிக்கிறான்; இந்த மண்ணையும், நீரையும், காற்றையும் அழிக்கிறான். மனிதனின் பேராசையால், உலகம் விரைந்து அழிந்து வருகிறது. சோலைவனமாக இறைவன் கொடுத்த உலக உருண்டையைப் பாலைவனமாக மனிதர்கள் மாற்றி வருகிறார்கள்.</p>
+        <p>அறிவு சார்ந்து சிந்திக்கக் கூடிய உலக அறிஞர்கள் மிகக் குறைந்த விழுக்காடே வாழ்வதால், அறிவாளிகளின் சொற்கள் எடுபடுவதில்லை. வலிமை படைத்தவன் வலிமை குன்றியவனை நசுக்குகிறான். இது தனிமனித அளவிலே மட்டுமல்ல, நாடுகளுக்கு இடையேயும் வலிமையுள்ள நாடுகள் வலிமையற்ற நாடுகளை நசுக்கும் நிலை நிகழ்கிறது. வல்லரசு நாடுகள் தாம்தான் இந்த உலகின் பெரிய அண்ணன் போல, மற்ற வலிமையற்ற நாடுகளின் மேல் போர் தொடுக்கின்றன.</p>
+        <p>அன்பும் அமைதியும் அரும்ப வேண்டிய மண்ணிலே, போரும் சாவும் கூக்குரலும் விண்ணில் எதிரொலிக்கின்றன.</p>
+        <p>பெண்களும் குழந்தைகளும் அப்பாவி மக்களும் ஆயிரக் கணக்கில் அன்றாடம் மடிகிறார்கள். நேற்றுச் சொந்த வீட்டில் தூங்கியவன், இன்று குண்டு பொழிந்து தரைமட்டமாகிவிட்ட தன் வீட்டின் மண்மேட்டின் மேல் ஆதரவற்றுக் கிடக்கிறான். இதற்கு யார் காரணம்?</p>
+        <p>அவனும் முழுச் சுதந்திரத்தோடு அமைதியாக இம்மண்ணில் வாழ வந்த மனிதப் பிறப்புதானே?</p>
+        <p>தன் சக மனிதனை அழிக்க மனிதனுக்கு இறைவனா அதிகாரம் கொடுத்தான்? அகங்கார அக்கிரம மனித மனங்களின் வக்கிரமம் அல்லவா இது?</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">5</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">தலையங்கம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">தலையங்கம்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<p>காரணங்கள் ஆயிரம் கற்பிக்கப்படலாம்; அவை அக்கிரம மனங்களின் அலங்கோல வெளிப்பாடுகள்தான்.</p>
+        <p>இறைவன் படைத்த உயிர்களைக் கொல்ல எந்த மனிதனுக்கும் அதிகாரம் இல்லை.</p>
+        <p>சொர்க்கலோகமான இந்த உலகை இறைவன் படைத்து, உலக உயிர்கள் உல்லாசமாக வாழவே இறைவன் உடல், உள்ளம், உலகம், உவப்பு (தனு, கரண, புவன, போகம்) என்பவைகளைப் படைத்துக் கொடுத்துள்ளான்.</p>
+        <p>இந்த உலக மக்கள் எல்லோருக்கும் எல்லாமும் சொந்தம். எல்லா உயிர்களும் இந்த உலகில் தன் இறுதி நாள்வரை அமைதியாய் வாழவே இந்த உலகில் பிறப்பெடுத்துள்ளன.</p>
+        <p>ஆனால், அன்பற்ற மனிதன் இந்த அடிப்படை உண்மையை உணராது, அகங்காரத்தால் மற்றவர்கள் வாழ்வில் தலையிட்டு, அவர்களை நசுக்குவதில் என்ன நியாயம் இருக்கிறது?</p>
+        <p>இவர்கள் மத்தியில், நல்லவர்கள் ஆயிரம் ஆயிரம் ஆண்டுகளாக மனிதன் உயிர்களை எப்படி நேசிக்க வேண்டும் என்றும், ஏன் நேசிக்க வேண்டும் என்றும் போதித்து வந்துள்ளார்கள்.</p>
+        <p>குறிப்பாக, இந்திய மண்ணின் அறிவர்கள் அன்பையே மனித இனத்தின் ஆதாரமாகப் போதித்து வந்துள்ளார்கள்.</p>
+        <p>அன்பு என்கிற ஆயுதமே இந்த உலகை இணைக்கும்; எல்லா உயிர்களும் இன்புற்றிருக்க வழி செய்யும் எனப் போதித்துள்ளார்கள்.</p>
+        <p>தமிழ்நாட்டின் தவப்புதல்வர்களாகத் தொல்காப்பியர் தொடங்கி, திருவள்ளுவர், திருமூலர், நால்வர்கள், வள்ளற்பெருமான் வரை, இந்த அன்பையே வலியுறுத்தி வந்துள்ளார்கள்.</p>
+        <p>மனதிலே அன்பு இல்லாது உயிர் வாழ முடியாது; அது கொடிய பாலைவனத்தில் வற்றிப்போன மரம் மீண்டும் துளிர்க்க முடியாதது போல என்கிறார் வள்ளுவர்.</p>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">அன்பகத்தில்லா உயிர்வாழ்க்கை வன்பாற்கண்</div><div class="verse-line">வற்றல் மரந்தளிர்த் தற்று.<span class="quote-cite"> — திருக்குறள் 78</span></div></div></div>
+        <p>அன்பு இல்லாதவர்க்கு, வலையிலே மீன் மட்டுமே அகப்படும்.</p>
+        <p>ஆனால், அன்பு எனும் பிடியுள் இறைப் பரம்பொருளே அகப்படும் என்கிறார் வள்ளலார்.</p>
+        <p>அன்பு எனும் ஆயுதம் மட்டுமே வன்கொடுமைகள் இல்லாத அன்பு உலகைப் படைக்க முடியும். அகிலத்தை அன்பால் அரவணைப்போம்.</p>
+        <div class="closing"><div class="sign-off">மு. முத்துஜோதி</div><div class="sign-name">நிறுவனர் தலைவர்</div><div class="sign-title">வள்ளலார் அறநிலையம்</div><div class="org-name">பெண்ணாடம்</div><div class="lotus-end">❀</div></div>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">6</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- திருக்குறள் ஆய்வு — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">திருக்குறள் ஆய்வு</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">இயல்வது கரவேல்</div>
+        <div class="topic-subtitle">கிணற்றை மூடிய பணக்காரன்</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">திருக்குறள் ஆய்வு</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">வெ. வானதி</div>
+      <div class="body-text">
+<p class="lead-para"><strong>இயல்வது கரவேல்</strong> என்பது ஒளவையாரின் ஆத்திசூடியில் வரும் அறிவுரை. தம்மால் இயன்ற உதவியை மறைக்காமல் கொடுக்க வேண்டும் என்பதே இதன் எளிய பொருள்.</p>
+        <p>இதை விளக்கும் ஒரு கதை இதோ.</p>
+        <div class="subhead">கிணற்றை மூடிய பணக்காரன்</div>
+        <p>ஒரு கிராமத்தில் கடும் வறட்சி. ஊர் முழுக்கக் கிணறு வற்றிப் போய்விட்டது. குடிக்கக் கூடத் தண்ணீர் இல்லை.</p>
+        <p>ஆனால் அந்த ஊரில் ராமசாமி என்று ஒரு செல்வந்தர் இருந்தார். அந்தச் செல்வந்தருக்கு மட்டும் தோட்டத்தில் உள்ள கிணற்றில் தண்ணீர் ஊறிக்கொண்டே இருந்தது. ஊர் மக்கள் எல்லோரும் சென்று, "ஐயா, ஒரு குடம் தண்ணீர் மட்டும் கொடுங்கள். குழந்தைகள் தாகத்தில் தவிக்கிறார்கள்" என்று கெஞ்சினார்கள். ராமசாமி கூறினார், "என் கிணற்றிலும் தண்ணீர் வற்றிப் போய்விட்டது. எனக்கே போதாது" என்று பொய் சொல்லி, கிணற்றைப் பெரிய இரும்பு மூடியால் மூடி, பூட்டு போட்டு வைத்துவிட்டார்.</p>
+        <p>அன்று இரவு, அந்த ஊருக்கு ஒரு சித்தர் வந்தார். அவர் தாகத்துடன் ராமசாமி வீட்டின் முன்னால் நின்று தண்ணீர் கேட்டார். அவருக்கும் "இல்லை" என்று சொல்லிவிட்டார். சித்தர் சிரித்துக்கொண்டே சொன்னார், "நீ கொடுக்க முடிந்தும் ஒளித்து வைத்தாயே. இனி இந்தத் தண்ணீர் உனக்கும் பயன்படாது!" என்று சபித்தார்.</p>
+        <p>மறுநாள் காலையில் ராமசாமி கிணற்றைத் திறந்து தண்ணீரைப் பருகினார். கிணற்றுத் தண்ணீர் மொத்தமும் உப்புக் கரித்தது. குடிக்கவே முடியவில்லை. சித்தர் வாக்குப் பலித்துவிட்டது. அப்பொழுதுதான் அவருக்குப் புரிந்தது. தண்ணீர் கேட்டு வந்தவர்களுக்குத் தான் கொடுத்திருந்தால், அந்தத் தண்ணீர் ஊரையே காப்பாற்றி இருக்கும்; தனக்கும் உதவியிருக்கும். ஆனால் இப்போது தனக்கே இல்லாமல் போய்விட்டது என்று வருந்தினார்.</p>
+        <p>இதற்குப் பிறகு தன் தவற்றை உணர்ந்த அச் செல்வந்தர் தன் தோட்டத்துக் கிணற்றை ஊருக்கே திறந்து விட்டார். அன்றிலிருந்து கிணறு என்றைக்குமே வற்றவே இல்லையாம்.</p>
+        <p>இக்கதையோடு திருக்குறளை ஒப்பிட்டுப் பார்க்கலாம்.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">7</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">திருக்குறள் ஆய்வு</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">திருக்குறள் ஆய்வு</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="subhead">திருக்குறள் ஒப்பீடு</div>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">இரவார் இரப்பார்க்கொன்று ஈவர் கரவாது</div><div class="verse-line">கைசெய்தூண் மாலையவர்.<span class="quote-cite"> — திருக்குறள் 1035</span></div></div></div>
+        <p>தம் கையால் உழைத்து உண்ணும் இயல்புடையவர்கள் பிறரிடம் சென்று எதையும் யாசிக்க மாட்டார்கள். தம்மிடம் கேட்டு வருபவருக்கு எதையும் மறைக்காமல் கொடுத்து உதவுவார்கள்.</p>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">ஈத்துவக்கும் இன்பம் அறியார்கொல் தாமுடைமை</div><div class="verse-line">வைத்திழக்கும் வன்கண்ணவர்.<span class="quote-cite"> — திருக்குறள் 228</span></div></div></div>
+        <p>தாம் சேர்த்த செல்வத்தைப் பிறருக்குக் கொடுக்காமல், தாங்களே வைத்துப் பாதுகாத்து, பிறகு அதனை இழந்துவிடும் கல்நெஞ்சக்காரர்கள், பிறருக்குக் கொடுத்து உதவும்போது கிடைக்கும் மகிழ்ச்சியை அறியாதவர்கள் ஆவர். இவ்வாறு வள்ளுவரும் மறைக்காமல் கொடுக்க வேண்டும் என்பதையே வலியுறுத்துகிறார்.</p>
+        <div class="subhead">கதை சொல்லும் செய்தி</div>
+        <p>எனவே இறைவன் கொடுத்த பொருளை இல்லாதவர்களுக்குக் கொடுத்து உதவ வேண்டும் என்பதே இக்கதை மூலம் நாம் அறிந்துகொள்ளும் செய்தியாகும்.</p>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">8</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- சிறுகதை — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">சிறுகதை</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">ஆலமரத்துச் சாமியார்</div>
+        <div class="topic-subtitle">கலைமகள், 1950</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">சிறுகதை</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">கி.வா.ஜகந்நாதன்</div>
+      <div class="body-text">
+<p class="lead-para"><strong>அ</strong>வர் பெயர் இன்னதென்று தெரியாது. எல்லோரையும் அவரை ஆலமரத்துச் சாமியார் என்று சொல்லி வந்தனர். ஆலமரத்தில் விழுதுகள் இறங்கியிருந்தன. அவருடைய தலையிலிருந்தும் சடைகள் தொங்கின. அவர் அதிகமாகப் பேசுகிறதில்லை. பெரும்பாலும் கண்களை மூடிக்கொண்டே இருப்பார். ஊரில் உள்ளவர்கள் முறை வைத்துக்கொண்டு அவருக்கு அங்கே கொண்டு வந்து சாப்பாடு போடுவார்கள். அந்த ஊருக்கு வருகிறவர்கள் எல்லாரும் ஒரு முறை ஆலமரத்துச் சாமியாரைப் பார்க்காமல் போவதில்லை.</p>
+        <p>ஒரு நாள் ஓர் இளைஞன் அங்கே வந்தான். அவனுக்குப் பதினெட்டுப் பிராயம் இருக்கும். அவன் சாமியாரின் அருகில் வந்து தான் கொண்டு வந்திருந்த பழங்களை அவர் முன் வைத்துக் கீழே விழுந்து வணங்கினான். அப்போது சாமியார் அந்த இளைஞனைப் பார்த்தார். சற்று உற்றுக் கவனித்தார். "நீ ஏன் இங்கே வந்தாய்?" என்று கேட்டார்.</p>
+        <p>"தங்களைப் பார்த்து விட்டுப் போகலாம் என்று வந்தேன்" என்றான் இளைஞன்.</p>
+        <p>"என்னை எதற்காகப் பார்க்க வேண்டும்? நான் தான் எல்லாப் பாசபந்தங்களையும் துறந்து வந்து விட்டேனே! நீ எதற்காக வந்தாய்?"</p>
+        <p>"இல்லை, ஓர் ஆத்மாவின் கடைசி விருப்பத்தை நிறைவேற்ற இங்கே வந்தேன்."</p>
+        <p>"தான் உயிர் பிரிவதற்குமுன் ஒரு முறை தங்களைத் தரிசிக்க வேண்டும் என்ற தாபம் அந்த ஆத்மாவுக்கு இருக்கிறது."</p>
+        <p>"நீ என்ன சொல்கிறாய்? எனக்கு ஒன்றும் விளங்கவில்லையே?"</p>
+        <p>"என்னுடைய தாய் மிகவும் நோய்வாய்ப்பட்டு ஆபத்தான நிலையில் இருக்கிறாள். ஒரு முறை தங்களைத் தரிசனம் செய்து விட்டுச் சாகவேண்டும் என்று அவள் ஆசைப்படுகிறாள்."</p>
+        <p>"நான்தான், சட்டி சுட்டது, கைவிட்டது என்ற எல்லாவற்றையும் துறந்து வந்துவிட்டேனே; என்னை எதற்காகப் பார்க்க வேண்டும்?"</p>
+        <p>"தாங்கள் துறவு பூண்டிருக்கலாம். பந்த பாசங்களை விட்டு ஒழித்திருக்கலாம். ஆனால் என் தாய்க்கு அத்தகைய வைராக்கியம் வருமா? அவள் எப்போதும் தங்களையே நினைத்துக் கொண்டிருக்கிறாள். பழைய உறவை எண்ணித் தாங்கள் வர வேண்டும் என்று நான் சொல்லவில்லை. ஏதோ ஓர் ஆத்மாவின் இறுதிக்கால விருப்பத்தைக் கருணை கொண்டு நிறைவேற்ற வேண்டும் என்றுதான் சொல்கிறேன்."</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">9</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">சிறுகதை</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">சிறுகதை</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<p>சாமியார் சற்றே யோசனையில் ஆழ்ந்தார். பழைய கால நிகழ்ச்சியெல்லாம் திரைப் படமாக அவர் உள்ளத்தில் தோன்றின. அவர் முன் கோபி. எதற்கெடுத்தாலும், "இப்படியெல்லாம் செய்தால் நான் துறவியாகிவிடுவேன்" என்று சொல்லிக்கொண்டு விட்டாள். அதுவே சாக்காக அவர் புறப்பட்டுவிட்டார். அந்த அம்மாள் அழகும் பண்பும் உடையவள். எதிர் வார்த்தை பேசாதவள். அன்று என்னவோ அப்படிச் சொல்லிவிட்டாள். அவளுக்கும் கோபம் வந்து விட்டது. "இதோ இப்பொதே துறவியாகப் போய்விடுகிறேன்" சொல்லி வந்துவிட்டார்.</p>
+        <p>முன் கோபத்தால் வீட்டைத் துறந்து வந்து விட்டாலும் அவருக்கு உள்ளத்தில் அவ்வளவாகத் துறவுணர்ச்சி உண்டாகவில்லை. வீட்டில் ஆசார உபசாரங்களுடன் இருந்தவர், இப்போது ஊரார் போடும் சோற்றை உண்ண வேண்டியிருக்கிறதே என்ற எண்ணம் அவ்வப்போது எழும். ஆனாலும் விடாப்பிடியாக ஆலமரத்தடியில் இருந்தார்.</p>
+        <p>வெயில் காலத்தில் ஆலமரத்தின் நிழல் நன்றாகத்தான் இருந்தது. மழைக் காலத்திலோ மழையில் நனைய வேண்டியிருந்தது. கட்டிக் கொண்டிருந்த வேட்டி நனைந்து விடும். கோவணத்தைக் கட்டிக் கொண்டு மழை நின்ற பிறகு வேட்டியை உலர்த்திக் கட்டிக் கொள்வார். அவ்வாறு செய்வதில் உள்ள சங்கடத்தில் அவர் மிகவும் கஷ்டப்பட்டார். "ஏண்டா இந்தச் துறவை மேற்கொண்டோம்?" என்று அங்கலாய்ப்பார்.</p>
+        <p>இந்த நிலையில்தான் அந்த இளைஞன் அவரை வந்து பார்த்தான். அவனிடம் பராமுகமாகப் பேசினாலும் உள்ளத்துக்குள் ஒரு பெரும் புயல் வீசிக் கொண்டிருந்தது. "தாங்கள் அங்கே வந்து ஒரு முறை அம்மாவைப் பார்த்து விட்டு வந்தால் போதும்" என்றான் இளைஞன்.</p>
+        <p>"தம்பி நாராயணா, நான் வந்தால் அவள் பிழைத்து விடுவாளா? போகிற உயிரை யார் தடுத்து நிறுத்த முடியும்?"</p>
+        <p>தன்னைப் பெயர் சொல்லிக் கூப்பிட்டதைக் கேட்ட இளைஞன் உள்ளம் குளிர்ந்தான்; "தம்பி" என்று செல்லமாகச் சொன்னது வேறு அவனுக்குப் புதிய தைரியத்தை உண்டாக்கியது.</p>
+        <p>"நான் தங்களை அழைத்துக் கொண்டு வருவதாக உறுதி சொல்லிவிட்டு வந்திருக்கிறேன். நான் தனியே போனால் அம்மாவுக்கு இருக்கிற பாதிப் பிராணனும் போய் விடும். அதைவிட நான் இங்கேயே தங்கித் தங்களுக்குச் சுச்ருஷை செய்து கொண்டிருக்கலாம்."</p>
+        <p>மறுபடியும் சாமியார் யோசனையில் ஆழ்ந்தார். சற்றுக் கழித்து, "நீ என்னை அங்கே வரச்சொல்கிறாயா?" என்றார்.</p>
+        <p>"தாங்கள் ஒருமுறை வந்தால் போதும்." தம் மனைவி மரணத் தறுவாயில் படுத்துக் கிடப்பதாக அவர் உள்ளத்தில் ஒரு காட்சி விரிந்தது. "போய்விட்டுத் தான் வரலாமே!" என்ற எண்ணமும் தோன்றியது.</p>
+        <p>"சரி, நாளைக்கு வா; யோசித்துச் சொல்கிறேன்."</p>
+        <p>நாராயணன் போய் விட்டான். மறுநாள் சுவையான சிற்றுண்டியுடன் வந்து அவன் சாமியார் முன் வைத்தான்.</p>
+        <p>"'பெரியவர்களைப் பார்க்கப் போகும் போது வெறும் கையோடு போகக்கூடாது' என்பார்கள். அதனால் இன்றைக்கு இதை வாங்கி வந்தேன்."</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">10</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">சிறுகதை</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">சிறுகதை</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<p>சாமியார் அதை உண்டார். நாவுக்கு ருசியாக இருந்தது. "இப்படி நாள்தோறும் வாய்க்கு ருசியாக உண்பதை விட்டு விட்டு இங்கே வந்து உட்கார்ந்து எதைக் கண்டுவிட்டோம்?" என்ற எண்ணம் அவர் உள்ளத்தில் அலைபாய்ந்தது.</p>
+        <p>"இன்றைக்கு வருவதாகச் சொன்னீர்கள்: புறப்படலாமா? வண்டிக்கு ஏற்பாடு பண்ணட்டுமா?" என்று கேட்டான் நாராயணன்.</p>
+        <p>"இதோ பார்? நான் அங்கே வந்து சில நிமிஷங்களே இருப்பேன், உடனே வந்து விடுவேன். அங்கேயே இருக்கும்படி வற்புறுத்தக் கூடாது."</p>
+        <p>"அப்படியெல்லாம் நடக்காது. தங்கள் விருப்பம் ஏதுவோ அதன்படியே நடக்கும், புறப்படலாமா?"</p>
+        <p>"சரி, வண்டி கொண்டு வா." நாராயணன் வண்டியை அழைத்து வந்தான். சாமியாரும் அவனும் அதில் ஏறிக் கொண்டார்கள்.</p>
+        <p>வண்டி ஊரை நெருங்க நெருங்க அவருக்குப் பழைய நினைவுகள் எல்லாம் தோன்றின. தம்முடைய வீட்டை நினைத்துப் பார்த்தார். அதில் அவர் தனியே ஓர் அறையில் இருந்து எதையாவது படித்துக் கொண்டிருப்பார். இப்போது அந்த அறை எப்படி இருக்கிறதோ? சிறிது நேரம் தங்கினாலும் அந்த அறையில்தான் தங்கவேண்டும்.</p>
+        <p>"அப்பா, நாராயணா, நான் இருக்கும் அறை இப்போது எப்படி இருக்கிறது?"</p>
+        <p>"தாங்கள் வந்ததிலேயிருந்து அந்த இடத்துக்கு யாரும் போவதில்லை. அதைச் சுத்தமாக மெழுகிக் கோலம் போட்டு வைத்திருக்கிறோம். சுவரில் தங்கள் படத்தை மாட்டி வைத்திருக்கிறோம், அம்மா மட்டும் அந்தப் படத்துக்கு மாலை போட்டு நமஸ்காரம் பண்ணி விட்டு வருவாள். அதை எல்லாரும் சாமி அறை என்றே சொல்லுகிறார்கள்."</p>
+        <p>சாமியார் அந்த அறையை மனக்கண் முன் கொண்டுவந்தார். அது தனியாக வேறு யாரும் புகாத அறையாக இருப்பதை அறிந்ததும், அவருக்கு ஒரு பைத்தியக்கார எண்ணம் தோன்றியது, அந்த அறையிலேயே தங்கிவிடலாம் என்றும், வேளைக்கு வேளை வீட்டில் உள்ளவர்கள் உணவு கொண்டு தர, அங்கேயே சாப்பிட்டுக் கொண்டு இருக்கலாம் என்று கூட எண்ணினார்.</p>
+        <p>ஊர் வந்துவிட்டது, நாராயணன் இறங்கிச் சாமியாரை அழைத்துக் கொண்டு சென்றான். அவர்கள் வீடு வந்தது: வீடு முன்னைக் காட்டிலும் நன்றாக இருந்தது, முன் பக்கத்தை எடுத்துக் கட்டியிருந்தார்கள்.</p>
+        <p>அவரை வீட்டுக்குள் அழைத்துச் சென்றான் நாராயணன்: கூடத்தில் யாரோ குழந்தைகள் இருந்தனர். "தம் மனைவி எங்கே இருக்கிறாள்" என்று அவர் கண்கள் துழாவின.</p>
+        <p>"இப்போதே அம்மாவைப் பார்க்கலாமா? இன்னும் சிறிது நேரம் கழித்துப் பார்க்கலாமா?" என்று நாராயணன் கேட்டான்.</p>
+        <p>"என் அறைக்குப் போய் நான் தங்கியிருக்கிறேன். சிறிது நேரம் கழித்துப் பங்கஜத்தைப் பார்க்கலாம்."</p>
+        <p>அம்மாவின் பெயரை அவர் சொன்னதைக் கேட்டு அவனுக்கு மிகவும் மகிழ்ச்சியாக இருந்தது.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">11</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">சிறுகதை</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">சிறுகதை</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<p>"அப்படியே செய்யலாம்" என்று சொல்லி அவன் அந்த அறைக்கு அவரை அழைத்துச் சென்றான். பிறகு பாலும் பழமும் கொண்டு வந்து வைத்தான்.</p>
+        <p>தம் மனைவியைக் காண வேண்டும் என்ற விருப்பம் அவரிடம் தீவிரமாகியது.</p>
+        <p>சிறிது நேரம் கழித்துப் பங்கஜம் வந்தாள். வந்தவள் நெடுஞ்சாண் கிடையாகச் சாமியார் முன் விழுந்து, "என் தெய்வமே! இப்படி விட்டு விட்டுப் போகலாமா?" என்று அழுதாள்.</p>
+        <p>சாமியாருக்கு அவளைப் பார்த்ததுமே பழைய பாச பந்தம் மீண்டும் அவரை இறுகப் பற்றியது.</p>
+        <p>"சரி, சரி, எழுந்திரு; இப்போதுதான் நான் வந்து விட்டேனே!"</p>
+        <p>"நாங்களெல்லாம் வாய்க்கும் வயிற்றுக்கும் வேண்டியதை வேளை தவறாமல் உண்டு சுகமாக இருக்கிறோம். நீங்கள் எங்கோ பிச்சைக்காரன் மாதிரி யாரோ கொடுக்கிற சோற்றை உண்டு காலம் கழிக்கலாமா?"</p>
+        <p>"நீ ஆபத்தான நிலையில் இருப்பதாக நாராயணன் சொன்னானே!"</p>
+        <p>"ஆமாம், உங்களைப் பிரிந்து வாழுகிறதைவிட வேறு ஆபத்து வேண்டுமா? இரண்டு நாளாக ஜுரமாக இருந்தது. இனி எனக்கு ஒன்றும் வராது, நீங்கள் வந்து விட்டீர்களே!"</p>
+        <p>சாமியார் சற்றே சிரித்துக் கொண்டார். "நான் இங்கேயே தங்கிவிடுவேன் என்று நினைக்கிறாயா?" என்று கேட்டார்.</p>
+        <p>"இந்த அறைதான் உங்களுடையதாயிற்றே! இதிலே தங்கி நீங்கள் யோகமோ, தவமோ பண்ணலாம். நாங்கள் யாரும் உங்கள் வழிக்கு வரமாட்டோம்."</p>
+        <p>சாமியாருக்கு என்ன பதில் சொல்வதென்று தோன்றவில்லை. சிறிதே புன்னகை பூத்தார்.</p>
+        <p>அப்போது பங்கஜம் அவர் முன் விழுந்தாள்; அழுதாள்.</p>
+        <p>"சே; சே; என்ன இது; எதற்காக அழுகிறாய்?" என்றவர் அவளை மெல்லத் தூக்கி எடுத்தார். அந்தச் சமயத்தில் அவள் அவர் மடியில் விழுந்து தழுவிக் கொண்டாள். சாமியார் தடுக்கவில்லை.</p>
+        <p>பங்கஜத்தின் பரிசம் பட்டவுடன் அவர் மெய் சிலிர்த்தது. அவர் அவளை இறுகத் தழுவிக் கொண்டார். அவர் வாயிலிருந்து வார்த்தைகள் நழுவின. "பங்கஜம், நான் இனிமேல் பழைய ராமசாமிதான். சாமியார் வேஷத்தை நாளைக்கே கலைத்து விடுகிறேன்" என்றார்.</p>
+        <p>பிறகு? ஆலமரத்துச் சாமியார் பழைய ராமசாமி ஆகிவிட்டார்.</p>
+        <div class="subhead">ஆசிரியர் குறிப்பு</div>
+        <p>கி.வா.ஜ. என்றழைக்கப்பட்ட கி.வா.ஜகந்நாதன் (ஏப்ரல் 11, 1906 – நவம்பர் 4, 1988), இருபதாம் நூற்றாண்டின் தலைசிறந்த தமிழறிஞர்களுள் ஒருவர். உ.வே.சாமிநாதய்யரின் மாணாக்கரான இவர் கலைமகள் இதழின் ஆசிரியராகப் பணியாற்றினார்; வீரர் உலகம் என்னும் நூலுக்குச் சாகித்திய அகாதமி விருது பெற்றார்.</p>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">12</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- சங்க இலக்கியம் — page (placeholder; rebalance will distribute) -->
+  <div class="page sangam-section">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">சங்க இலக்கியம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">பெருந்தண் சண்பகம்</div>
+        <div class="topic-subtitle">குளிர்ந்த பொன்மலரின் மணம்</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">சங்க இலக்கியம்</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">இரா. கௌரிசங்கர்</div>
+      <div class="body-text">
+<p class="lead-para">கடந்த இதழில் பாறைமேல் ஒரு செந்தீயைக் கண்டோம். அதன் பெயர் காந்தள். இந்த இதழில் அதற்கு நேர் எதிரான ஒரு மலர். தீ அல்ல; குளிர். செம்மை அல்ல; பொன்மஞ்சள். அதுதான் சண்பகம். பேச்சு வழக்கில் இதைச் செண்பகம் என்பர். மரத்தடியில் நின்றால் போதும்; மணம் தானே தேடி வரும்.</p>
+        <p>சங்கப் புலவர்கள் இந்த மலரை வெறும் சண்பகம் என்று சொல்லவில்லை. "பெருந்தண் சண்பகம்" என்றனர். கபிலரின் குறிஞ்சிப்பாட்டில், கடந்த இதழின் காந்தள் தொடங்கும் மலர்ப் பட்டியலில், எழுபத்தைந்தாம் அடியில் சண்பகம் வருகிறது. பெருந்தண் என்றால் மிகுந்த குளிர்ச்சி. ஒரு மலரின் நிறத்தையோ வடிவையோ சொல்லாமல், அது தரும் உணர்வைச் சொல்லும் அடைமொழி இது. அந்தக் குளிர்ச்சி எங்கெல்லாம் பரவியது என்று பார்ப்போம்.</p>
+        <div class="subhead">மலைமகளிர் சூடிய மலர்</div>
+        <figure class="article-figure img-half"><img src="Images/04-senbagam-flower.jpg" alt="பொன்மஞ்சள் நிறத்தில் மலர்ந்த சண்பகம்"><figcaption class="img-caption">பொன்மஞ்சள் நிறத்தில் மலர்ந்த சண்பகம்</figcaption></figure>
+        <p>நக்கீரரின் திருமுருகாற்றுப்படை, முருகன் வாழும் மலையின் அழகைப் பாடும்போது, அங்கே சோலையில் ஆடும் சூரர மகளிரின் அணிகலன்களை ஒவ்வொன்றாக விவரிக்கிறது. அவர்களின் கூந்தலில் இருந்தது இந்த மலர்.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">13</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page sangam-section">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">சங்க இலக்கியம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">சங்க இலக்கியம்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="slim-quote"><div class="quote-text"><div class="verse-line">துவர முடித்த துகள் அரும்முச்சி</div><div class="verse-line">பெருந்தண் சண்பகம் செரீஇ<span class="quote-cite"> — திருமுருகாற்றுப்படை 26–27</span></div></div></div>
+        <p>விளக்கம்: நன்கு முடித்த, தூசு அருகிய கூந்தல் முடிச்சில், மிகக் குளிர்ந்த சண்பக மலரைச் செருகிக் கொண்டனர். பொன்னும் மணியும் அணிந்த மகளிர் ஆயினும், கூந்தலுக்கு அவர்கள் தேர்ந்தது ஒரு மலர். புலவர் அதைக் குறிக்கும்போது நிறத்தைச் சொல்லவில்லை; குளிர்ச்சியைச் சொன்னார்.</p>
+        <div class="subhead">இறைவனுக்கு மலர்வது போல, பொய்க்காத சொல்</div>
+        <figure class="article-figure img-right"><img src="Images/04-senbagam-bud.jpg" alt="அவிழத் தொடங்கும் சண்பக மொட்டு"><figcaption class="img-caption">அவிழத் தொடங்கும் சண்பக மொட்டு</figcaption></figure>
+        <p>கலித்தொகையில் நல்லந்துவனார் பாடிய ஒரு நெய்தற் பாடல். தலைவன் பொருள் தேடி, வெயில் எரியும் காட்டு வழியில் சென்றிருக்கிறான். பிரிவில் தலைவியின் அழகு குன்றுகிறது. கூந்தல் உலர்ந்து போகிறது. அவன் திரும்புவானா என்று அவள் கலங்குகிறாள். தோழி அவளைத் தேற்றுகிறாள்.</p>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">அரும்பெறல் ஆதிரையான் அணிபெற மலர்ந்த</div><div class="verse-line">பெருந்தண் சண்பகம் போல ஒருங்கு அவர்</div><div class="verse-line">பொய்யார் ஆகுதல் தெளிந்தனம்<span class="quote-cite"> — கலித்தொகை 150:20–21</span></div></div></div>
+        <p>விளக்கம்: ஆதிரையான் என்பது சிவபெருமான். பெறுதற்கு அரிய அவனை அணிசெய்யவே மலர்ந்த குளிர்ந்த சண்பகம் போல, அவரும் தம் சொல்லில் பொய்க்க மாட்டார் என்று தெளிந்தோம் என்கிறாள் தோழி. இறைவனுக்கென மலரும் பூ தவறாமல் மலர்வது போல, கொடுத்த வாக்கும் தவறாது. ஒரு மலரின் உறுதியை ஒரு மனிதனின் நம்பகத்தன்மைக்கு உவமையாக்கிய இடம் இது. காத்திருக்கும் ஒருத்திக்கு அந்த உவமையே ஆறுதல்.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">14</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page sangam-section">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">சங்க இலக்கியம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">சங்க இலக்கியம்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="subhead">வையைப் புனலில் மிதந்த மலர்கள்</div>
+        <figure class="article-figure img-left"><img src="Images/04-senbagam-branch.jpg" alt="கிளையில் மொட்டுகளும் மலர்களுமாகச் சண்பகம்"><figcaption class="img-caption">கிளையில் மொட்டுகளும் மலர்களுமாகச் சண்பகம்</figcaption></figure>
+        <p>சண்பகத்தைப் பற்றி ஒரு மரபு உண்டு. வண்டு இதை உண்ணாது என்பது அது. பிற்கால நூல்கள் வண்டுண்ணா மலர்களின் பட்டியலில் சண்பகத்துக்கே முதலிடம் தருகின்றன. ஆனால் சங்கப் பாடல் வேறு காட்சியைத் தருகிறது.</p>
+        <p>பரிபாடலில் நல்லந்துவனார் வையையின் புதுப்புனலைப் பாடுகிறார். தலைவியின் திருமணத்துக்கு வீட்டார் உடன்பட்டுவிட்டனர். தை மாதத்தில் மகளிர் வையையில் நீராடுகின்றனர். மலையிலிருந்து பெருகி வரும் வெள்ளம் கரையோர மரங்களின் மலர்களை அள்ளிக்கொண்டு வருகிறது.</p>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">வரையன புன்னாகமும்,</div><div class="verse-line">கரையன சுரபுன்னையும்,</div><div class="verse-line">வண்டு அறைஇய சண்பக நிரை, தண் பதம்</div><div class="verse-line">மனை மாமரம், வாள்வீரம்,</div><div class="verse-line">சினை வளர் வேங்கை, கணவிரி காந்தள்,</div><div class="verse-line">தாய தோன்றி தீயென மலரா,<span class="quote-cite"> — பரிபாடல் 11: 16–21</span></div></div></div>
+        <p>விளக்கம்: மலையில் வளரும் புன்னாக மலரும், கரையில் நிற்கும் சுரபுன்னையும், வண்டுகள் மொய்த்து ஒலிக்கும் சண்பக வரிசையும், குளிர்ந்த வீட்டுத் தோட்டத்து மாமரப் பூவும், ஒளி பொருந்திய வாள்வீர மலரும், கிளைகளில் செழித்த வேங்கையும், செவ்வலரியும் காந்தளும், தீயெனச் சிவந்த தோன்றியும் வெள்ளத்தோடு வருகின்றன. ஒரு ஆற்று வெள்ளம் ஒரு மலர்த் தோட்டத்தையே சுமந்து வருகிறது. கடந்த இதழின் காந்தளும் இங்கே சண்பகத்தோடு சேர்ந்து மிதக்கிறது.</p>
+        <p>இங்கே வண்டுகள் சண்பகத்தைச் சுற்றி ஒலிக்கின்றன. சங்கப் புலவர் கண்ணால் கண்டதைப் பாடினார். வண்டு மொய்க்காது என்பது மன அளவிலான நம்பிக்கையே என்று "இலக்கியம் ஒரு பூக்காடு" நூலும் குறிப்பிடுகிறது. ஒரு மலரைப் பற்றிய மரபையும், அதைக் கண்டு பாடிய கண்ணையும் பிரித்துப் பார்க்கச் சொல்லும் இடம் இது.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">15</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page sangam-section">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">சங்க இலக்கியம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">சங்க இலக்கியம்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="subhead">பக்தி இலக்கியத்தில் — கண்ணனுக்குப் பூச்சூட்டல்</div>
+        <figure class="article-figure img-right"><img src="Images/04-senbagam-bloom.jpg" alt="இறைவனுக்கு உகந்த மலர் — சண்பகம்"><figcaption class="img-caption">இறைவனுக்கு உகந்த மலர் — சண்பகம்</figcaption></figure>
+        <p>சங்க காலத்துக்குப் பிறகு, காப்பியங்களிலும் பக்திப் பாடல்களிலும் சண்பகம் சோலைகளின் மரமாகவும், இறைவனுக்கு உகந்த மலராகவும் தொடர்கிறது. சில கோவில்களில் இது தல மரமாகவும் விளங்குகிறது.</p>
+        <p>பெரியாழ்வார், தன்னை யசோதையாக எண்ணிக்கொண்டு, சிறு கண்ணனை மலர் சூட்டிக்கொள்ள அழைக்கும் பூச்சூட்டல் பாசுரங்களைப் பாடினார். அவற்றில் பல மலர்களின் பெயர்கள் வருகின்றன. அந்தத் தொடரின் நிறைவுப் பாடலில்:</p>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">செண்பக மல்லிகையோடு செங்கழுநீர் இருவாட்சி</div><div class="verse-line">எண்பகர் பூவும் கொணர்ந்தேன் இன்று இவை சூட்டவா என்று<span class="quote-cite"> — பெரியாழ்வார் திருமொழி 2.7.10</span></div></div></div>
+        <p>விளக்கம்: செண்பகம், மல்லிகை, செங்கழுநீர், இருவாட்சி என்று எண்ணிச் சொல்லத்தக்க எல்லாப் பூக்களையும் கொண்டு வந்தேன் என்கிறாள் தாய். பட்டியலின் முதல் பெயர் செண்பகம். ஓடி விளையாடும் குழந்தையைப் பிடித்து உட்கார வைத்து, தலையில் மணக்கும் பூ வைக்கும் ஒவ்வொரு தாயும் இந்தப் பாசுரத்தில் இருக்கிறாள்.</p>
+        <div class="subhead">மரமும் மருந்தும்</div>
+        <p>சண்பகம் ஒரு பெரிய, என்றும் பசுமையான மரம். தாவரவியல் பெயர் Magnolia champaca. பொன்மஞ்சள் மலர்கள் மிகுந்த மணம் கொண்டவை. இன்றும் உலகெங்கும் நறுமணப் பொருள்கள் தயாரிப்பில் இதன் மலர் பயன்படுகிறது.</p>
+        <figure class="article-figure img-left"><img src="Images/04-senbagam-tree.jpg" alt="என்றும் பசுமையான சண்பக மரம்"><figcaption class="img-caption">என்றும் பசுமையான சண்பக மரம்</figcaption></figure>
+        <p>சித்த மருத்துவ மரபும் சண்பகத்தின் பூ, இலை, பட்டை ஆகியவற்றை மருந்துப் பொருளாகக் குறிப்பிடுகிறது. உடல் சூட்டைத் தணிக்கும் மலர் என்பது பொதுவான நம்பிக்கை. பெருந்தண் என்ற சங்கச் சொல்லும் அதையே நினைவூட்டுகிறது. ஆனால் எந்த மூலிகையையும் தகுந்த சித்த மருத்துவரின் அறிவுரை இன்றி உட்கொள்ள வேண்டாம். மலரை மணத்துக்கும் அழகுக்கும் வைத்துக்கொள்வோம்; மருந்தை மருத்துவரிடம் விடுவோம்.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">16</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page sangam-section">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">சங்க இலக்கியம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">சங்க இலக்கியம்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="subhead">நடைமுறைப் பயன்</div>
+        <p>பெருந்தண் என்பது ஒரு மலரின் பண்பு. அது ஒரு மனிதரின் பண்பாகவும் ஆகலாம்.</p>
+        <p>சிலர் அருகில் வந்தாலே மனம் குளிர்கிறது. அவர்கள் அதிகம் பேசுவதில்லை. குரலை உயர்த்துவதில்லை. ஆனால் அவர்கள் இருக்கும் இடத்தில் சினம் தணிகிறது. சண்பக மரம் போல, மணத்தைத் தேடிப் போய்க் கொடுப்பதில்லை; நின்ற இடத்தில் நின்று பரப்புகிறார்கள்.</p>
+        <p>கடந்த இதழின் திருக்குறள் ஆய்வு சினத்தைப் பற்றிப் பேசியது. இந்த இதழின் தலையங்கம் அன்பையே ஆயுதமாகக் கொள்ளச் சொல்கிறது. சண்பகம் அதற்கு ஒரு சிறிய வழி காட்டுகிறது. வீட்டிலோ பணியிடத்திலோ சூடான சொல் எழும் நேரத்தில், ஒரு கணம் நின்று, குளிர்ந்த சொல்லைத் தேர்ந்தெடுப்போம்.</p>
+        <p>வள்ளலார் உயிர்கள் எல்லாவற்றிடமும் காட்டச் சொன்ன அன்பும் இப்படித்தான். ஒரு மரம் தன் நிழலையும் மணத்தையும் யார் வந்தாலும் தருகிறது. வருபவர் யார் என்று கேட்பதில்லை.</p>
+        <div class="subhead">முடிவுரை</div>
+        <p>மலைமகளிரின் கூந்தலில் குளிர்ச்சி. காத்திருக்கும் பெண்ணுக்குப் பொய்க்காத சொல்லின் உவமை. வையைப் புனலில் காந்தளோடு மிதந்த மலர். கண்ணனைப் பூச்சூட்ட அழைத்த தாயின் கையில் முதல் மலர். இன்று நறுமணமாகவும் மருந்தாகவும் நம்மோடு தொடர்கிறது.</p>
+        <p>காந்தள் நமக்கு இடம் கொடுக்கக் கற்றுத் தந்தது. சண்பகம் குளிர்ச்சியைக் கற்றுத் தருகிறது. கோவில் சோலையிலோ தெருவோரத்திலோ ஒரு சண்பக மரத்தைக் கண்டால், சற்று நின்று அதன் மணத்தை உணருங்கள். பெருந்தண் என்ற சொல் அப்போது புரியும்.</p>
+        <p>அடுத்த இதழில் உங்கள் எண்ணங்களைப் பகிருங்கள். நீங்கள் விரும்பும் ஒரு மலரின் பெயரை எழுதி அனுப்புங்கள்.</p>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">17</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- தமிழகக் கலைகள் — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">தமிழகக் கலைகள்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">மரக்கோவிலிலிருந்து கற்றளி வரை</div>
+        <div class="topic-subtitle">தமிழர் சிற்பக்கலை வளர்ச்சி</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">தமிழகக் கலைகள்</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">கு. திருமுருகன்</div>
+      <div class="body-text">
+<p class="lead-para">ஏழாம் நூற்றாண்டின் இறுதியில் ஆட்சி புரிந்த இரண்டாம் நரசிம்மவர்மன், ராஜசிம்மன், தமிழகக் கோவில் கட்டடக்கலையில் முக்கியப் பங்கு வகித்தார்.</p>
+        <p>இவர் காலத்தில்தான் கற்களைக் கொண்டு கோவில்களைக் கட்டும் கற்றளி மரபு சிறப்பாக வளர்ச்சியடைந்தது.</p>
+        <p>ராஜசிம்மனால் உருவாக்கப்பட்ட முக்கியக் கற்றளிகள் மாமல்லபுரம் கடற்கரைக் கோவில், காஞ்சிபுரம் கைலாசநாதர் கோவில் மற்றும் பனமலைக் கோவில் ஆகும்.</p>
+        <p>பத்தாம் நூற்றாண்டில் விஜயாலய சோழனால் தொடங்கப்பட்ட பிற்காலச் சோழர்கள் கோவில் கட்டடக்கலை, சிற்பக்கலை மற்றும் தொழில்நுட்பத்தை மேலும் வளர்த்தனர்.</p>
+        <p>இந்தியக் கோவில்கள் நாகரம், வேசரம், திராவிடம் என மூன்று முக்கியக் கட்டடக்கலை வகைகளாகப் பிரிக்கப்படுகின்றன.</p>
+        <div class="subhead">மூன்று பாணிகளின் ஒப்பீடு</div>
+        <div class="subhead">நாகரம்</div>
+        <ul><li>பகுதி: வட இந்தியா</li><li>கோபுர வடிவம்: சிகரம், வளைந்த கூம்பு வடிவம்</li><li>சுற்றுச் சுவர்: பொதுவாகக் கிடையாது</li><li>குளங்கள்: கோவில் வளாகத்திற்குள் அரிது</li><li>எடுத்துக்காட்டுகள்: கஜுராஹோ, கோனார்க் சூரியக் கோவில்</li></ul>
+        <div class="subhead">திராவிடம்</div>
+        <ul><li>பகுதி: தென் இந்தியா</li><li>கோபுர வடிவம்: விமானம், அடுக்குப் பிரமிடு வடிவம்</li><li>சுற்றுச் சுவர்: பெரிய மதில் சுவர்களும் கோபுரங்களும் உண்டு</li><li>குளங்கள்: கோவில் குளங்களும் தீர்த்தங்களும் முக்கியமானவை</li><li>எடுத்துக்காட்டுகள்: தஞ்சைப் பெரிய கோவில், மதுரை மீனாட்சி அம்மன் கோவில்</li></ul>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">18</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">தமிழகக் கலைகள்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">தமிழகக் கலைகள்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="subhead">வேசரம்</div>
+        <ul><li>பகுதி: தக்காணம், மத்திய இந்தியா</li><li>கோபுர வடிவம்: நாகரம் மற்றும் திராவிடத்தின் கலப்பு</li><li>சுற்றுச் சுவர்: சில கோவில்களில் உண்டு</li><li>குளங்கள்: சில கோவில்களில் காணப்படும்</li><li>எடுத்துக்காட்டுகள்: பட்டடக்கல், பேளூர், ஹளேபீடு கோவில்கள்</li></ul>
+        <div class="subhead">நாகரம்</div>
+        <p>வட இந்தியாவில் இமயமலைக்கும் விந்திய மலைக்கும் இடைப்பட்ட பகுதியில் இக்கலை வளர்ந்தது.</p>
+        <p>கோவில்கள் உயரமான கல்மேடையின் (ஜகதி) மீது கட்டப்பட்டிருக்கும்.</p>
+        <p>கருவறைக்கு மேலே உள்ள கோபுரம் சிகரம் என அழைக்கப்படுகிறது. இது மேலே செல்லச் செல்ல உள்நோக்கி வளைந்து கூம்பாக முடிவடையும்.</p>
+        <p>சிகரத்தின் உச்சியில் ஆமலகம் என்ற வட்ட வடிவக் கல்லும், அதன் மேல் கலசமும் அமைக்கப்பட்டிருக்கும்.</p>
+        <figure class="article-figure img-half"><img src="Images/05-nagara-diagram.jpeg" alt="கஜுராஹோ கந்தாரிய மகாதேவர் கோவில் — நாகர அமைப்பு"><figcaption class="img-caption">கஜுராஹோ கந்தாரிய மகாதேவர் கோவில் — நாகர அமைப்பு</figcaption></figure>
+        <p>நாகரப் பாணி மூன்று துணைப் பாணிகளைக் கொண்டுள்ளது. அவை ஒன்றுக்கொன்று சற்று வேறுபடும். இத்துணைப் பாணிகள் கலிங்கப் பள்ளி, சோலங்கிப் பள்ளி, இராஜபுதனப் பள்ளி என வகைப்படுத்தப்படுகின்றன.</p>
+        <div class="subhead">கந்தாரிய மகாதேவர் கோவில்</div>
+        <p>கஜுராஹோவின் கந்தாரிய மகாதேவர் கோவில், இந்தியாவின் மத்தியப் பிரதேச மாநிலம் சத்தர்பூர் மாவட்டத்தில் ஆயிரம் ஆண்டுகளுக்கு முன்னர் கட்டப்பட்ட பெரிய இந்துக் கோயிலாகும்.</p>
+        <p>சந்தேல மன்னர் வித்தியாதரன் ஆட்சிக் காலத்தில் (1003–1035) இக்கோவில் கட்டப்பட்டது. 1986 இல் இதை உலகப் பாரம்பரியக் களங்களில் ஒன்றாக யுனெஸ்கோ அறிவித்தது.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">19</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">தமிழகக் கலைகள்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">தமிழகக் கலைகள்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="subhead">நாகரக் கோவில்கள் — மேலும் சில</div>
+        <p>பூரி ஜெகநாதர் கோயிலும், புவனேசுவரத்து இலிங்கராஜா கோயிலும் ஒடிசாவில் உள்ளன.</p>
+        <div class="image-pair-row"><figure class=""><img src="Images/05-jagannath.jpeg" alt="பூரி ஜெகநாதர் கோவில், ஒடிசா"><figcaption class="img-caption">பூரி ஜெகநாதர் கோவில், ஒடிசா</figcaption></figure>
+        <figure class=""><img src="Images/05-lingaraja.jpeg" alt="இலிங்கராஜா கோவில், புவனேசுவரம், ஒடிசா"><figcaption class="img-caption">இலிங்கராஜா கோவில், புவனேசுவரம், ஒடிசா</figcaption></figure>
+        </div><p>குஜராத்தில் சோமநாதர் கோவில் உள்ளது.</p>
+        <figure class="article-figure img-banner img-banner-full"><img src="Images/05-somnath.jpeg" alt="சோமநாதர் கோவில், குஜராத்"><figcaption class="img-caption">சோமநாதர் கோவில், குஜராத்</figcaption></figure>
+        <p>இந்த இதழில் நாகரப் பாணியைக் கண்டோம். திராவிடப் பாணியையும் வேசரப் பாணியையும் அடுத்த இதழில் விரிவாகக் காண்போம்.</p>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">20</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- நூல் மதிப்புரை — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">நூல் மதிப்புரை</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">ரசவாதி</div>
+        <div class="topic-subtitle">பாலோ கொயலோ — தமிழில் நாகலட்சுமி சண்முகம்</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">நூல் மதிப்புரை</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">ஆசிரியர் குழு</div>
+      <div class="body-text">
+<figure class="article-figure img-portrait-left"><img src="Images/06-nool-mathippurai-frontpage.jpeg" alt="ரசவாதி — நூல் அட்டை"><figcaption class="img-caption">ரசவாதி — நூல் அட்டை</figcaption></figure>
+        <p class="lead-para">நூல்: ரசவாதி (மூலம்: போர்த்துகீசியம், 1988)</p>
+        <p>நூலாசிரியர்: பாலோ கொயலோ (Paulo Coelho)</p>
+        <p>தமிழாக்கம்: நாகலட்சுமி சண்முகம்</p>
+        <p>பதிப்பகம்: மஞ்சுள் பதிப்பகம் (Manjul Publishing House)</p>
+        <p>தமிழ்ப் பதிப்பு: 2019</p>
+        <p>பன்னாட்டுத் தர நூல் எண் (ISBN): 978-93-88241-45-8</p>
+        <p>ஒரு கனவு மீண்டும் மீண்டும் வந்தால், அதை நம்பிப் புறப்படலாமா? இந்தக் கேள்வியையே ஓர் எளிய கதையாக்கி, உலகெங்கும் வாசகர்களைச் சென்றடைந்த நூல் "ரசவாதி" (பொன்னாக்கும் கலைஞர்).</p>
+        <p>பிரேசில் நாட்டு எழுத்தாளர் பாலோ கொயலோ இதை 1988-இல் போர்த்துகீசிய மொழியில் வெளியிட்டார். முதல் பதிப்பில் அச்சிட்டது தொள்ளாயிரம் படிகள் மட்டுமே; அதன்பின் அந்தப் பதிப்பகம் நூலை மீண்டும் அச்சிடவில்லை. இன்று அறுபத்தைந்துக்கும் மேற்பட்ட மொழிகளில் வெளிவந்து, கோடிக்கணக்கான படிகள் விற்றுள்ள நூல் இது. "கனவைக் கைவிடாதே" என்று சொல்லும் நூலுக்கு, அதன் சொந்த வரலாறே முதல் சான்று.</p>
+        <div class="subhead">கதைச் சுருக்கம்</div>
+        <p>சாண்டியாகோ, எசுப்பானியாவின் அந்தலூசியாப் பகுதியைச் சேர்ந்த இளம் ஆட்டிடையன். பெற்றோர் அவனை இறைப்பணிக்கு அனுப்ப விரும்பினர்; அவன் உள்ளமோ உலகைச் சுற்றிப் பார்க்க விழைந்தது. கைவிடப்பட்ட பழைய கோவில் ஒன்றில் இரவு தங்கும்போது, எகிப்தின் பிரமிடுகளுக்கு அருகே புதையல் இருப்பதாக ஒரே கனவைத் திரும்பத் திரும்பக் காண்கிறான்.</p>
+        <p>சாலேம் நாட்டின் அரசர் என்று தன்னை அறிமுகம் செய்துகொள்ளும் முதியவர் ஒருவர், அவனுடைய "தனிக் குறிக்கோளை" (Personal Legend) நோக்கிப் புறப்படும்படித் தூண்டுகிறார். சாண்டியாகோ தன் ஆடுகளை விற்றுக் கடல் கடக்கிறான்.</p>
+        <p>ஆப்பிரிக்காவின் தாஞ்சியர் துறைமுகத்தில், வழிகாட்டுவதாகச் சொன்ன ஒருவன் அவன் பணம் முழுவதையும் எடுத்துக்கொண்டு மறைகிறான். சோர்ந்து நிற்காமல், பளிங்குப் பொருள் வணிகர் ஒருவரிடம் வேலைக்குச் சேர்ந்து உழைத்து, மீண்டும் பயணத்துக்கான பணத்தைச் சேர்க்கிறான்.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">21</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">நூல் மதிப்புரை</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">நூல் மதிப்புரை</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<p>பிறகு சகாராப் பாலைநிலத்தைக் கடக்கும் ஒட்டக வணிகக் குழுவில் இணைகிறான். வழியில், ஈயத்தைப் பொன்னாக்கும் கலையைக் கற்க நூல்களைச் சுமந்து வரும் ஆங்கிலேயர் ஒருவரையும், பாலைநிலச் சோலையில் பாத்திமா என்ற பெண்ணையும், இறுதியில் ரசவாதி என்ற மெய்யறிவாளரையும் சந்திக்கிறான். புதையல் எங்கே இருந்தது என்பதில்தான் நூலின் முடிவு அமைந்துள்ளது; அந்த வியப்பை வாசகருக்கே விட்டுவிடுகிறோம்.</p>
+        <div class="subhead">நூல் சொல்லும் கருத்துகள்</div>
+        <p><strong>குறிகளைப் படித்தல்.</strong> வாழ்க்கை நம்மைச் சுற்றி நற்குறிகளை வைத்திருக்கிறது; அமைதியாக அவற்றைக் கூர்ந்து நோக்குபவரே சரியான வழியைக் காண்பார் என்பது நூல் முழுவதும் ஓடும் கருத்து.</p>
+        <p><strong>முயற்சிக்கு உலகம் துணை நிற்கும்.</strong> "நீ ஒன்றை உண்மையாக விரும்பினால், அது நிறைவேற உலகமே துணை நிற்கும்" என்ற வரி இந்த நூலின் அடையாளமாகிவிட்டது. ஆனால் அதே நூலில் சாண்டியாகோ பணத்தை இழக்கிறான், காத்திருக்கிறான், கடும் பாலைநிலத்தைக் கடக்கிறான். துணை என்பது துன்பம் வராது என்பதல்ல; துன்பம் வந்த பிறகும் நடக்கும் வலிமையே அந்தத் துணை.</p>
+        <p><strong>தோல்வி அச்சமே தடை.</strong> கனவை அடையவிடாமல் தடுப்பது பெரும்பாலும் தோற்றுவிடுவோமோ என்ற அச்சம்தான். பளிங்கு வணிகர் இதற்கு எடுத்துக்காட்டு: மக்காவுக்குத் திருப்பயணம் செல்வது அவருடைய நீண்ட நாள் கனவு. ஆனால் அது நிறைவேறிவிட்டால் வாழ்வதற்கான பொருளே தீர்ந்துவிடுமோ என்று அஞ்சி, அதைத் தள்ளிப்போட்டுக்கொண்டே இருக்கிறார்.</p>
+        <p><strong>பயணமே பாடம்.</strong> சாண்டியாகோ பெறுவது புதையல் மட்டும் அல்ல. வழியில் கற்ற உழைப்பு, காதல், பொறுமை, அறிவு ஆகியவையே அவனை மாற்றுகின்றன.</p>
+        <div class="subhead">கரண்டியில் இரண்டு துளி எண்ணெய்</div>
+        <p>பயணம் தொடங்கும் முன் அரசர் ஒரு சிறு கதை சொல்கிறார். மகிழ்ச்சியின் மறைபொருள் அறிய ஓர் இளைஞன் ஒரு மெய்யறிவாளரிடம் செல்கிறான். அவர் அவன் கையில் இரண்டு துளி எண்ணெய் உள்ள ஒரு கரண்டியைக் கொடுத்து, "அரண்மனை முழுவதையும் சுற்றிப் பார்த்து வா; எண்ணெய் சிந்தக்கூடாது" என்கிறார். முதல் முறை, அரண்மனையின் அழகைப் பார்த்து மகிழ்ந்தவன் எண்ணெயைச் சிந்திவிட்டான். இரண்டாம் முறை, எண்ணெயையே பார்த்து நடந்தவன் அரண்மனையின் அழகு எதையும் காணவில்லை. உலகின் அழகைக் காண்பதும், கையில் உள்ள கடமையைக் காப்பதும் ஒருசேர நடக்க வேண்டும் என்பதே அவர் தந்த விடை.</p>
+        <p>கனவு காண்பவர் தன் பொறுப்பை மறக்கக் கூடாது; பொறுப்பைச் சுமப்பவர் தன் கனவைக் கைவிடக் கூடாது. கரண்டியின் எண்ணெய் இரண்டையும் நினைவூட்டுகிறது.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">22</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">நூல் மதிப்புரை</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">நூல் மதிப்புரை</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="subhead">மொழிபெயர்ப்பு</div>
+        <p>மூல நூலின் வலிமை அதன் எளிமை; அந்த எளிமையைத் தமிழிலும் காக்க வேண்டும். நாகலட்சுமி சண்முகம் நடையை எளிதாக வைத்து, சிறு தொடர்களில் படிக்கும் விரைவைத் தக்கவைத்துள்ளார்.</p>
+        <div class="subhead">படிக்கும்போது நினைவில் கொள்ள</div>
+        <p>சில திறனாய்வாளர்கள் இதை "இலக்கியத்தைவிடத் தன்முன்னேற்ற நூல்" என்று குறிப்பிடுகின்றனர். இது புதினத்தைவிட அறவுரைக் கதைக்கு நெருக்கமானது; கதைமாந்தர் ஆழமாக வளர்வதில்லை. "விரும்பினால் எல்லாம் கிடைக்கும்" என்ற வரியை மட்டும் தனியே எடுத்துக்கொண்டால், நூலின் பாதியையே படித்ததாகும். விரும்புவது தொடக்கம்; உழைப்பும் பொறுமையும் இழப்பைத் தாங்கும் உள்ள உறுதியுமே அதை நிறைவேற்றுகின்றன. இதையே திருவள்ளுவர் இரண்டு அடிகளில் சொல்லிவிட்டார்:</p>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">உள்ளுவ தெல்லாம் உயர்வுள்ளல் மற்றது</div><div class="verse-line">தள்ளினுந் தள்ளாமை நீர்த்து.<span class="quote-cite"> — திருக்குறள் - 596, ஊக்கமுடைமை, அரசியல், பொருட்பால்</span></div></div></div>
+        <p><strong>விளக்கம்:</strong> நினைப்பதெல்லாம் உயர்ந்ததையே நினைக்க வேண்டும்; அது கைகூடாமல் போனாலும், அந்த உயர்ந்த எண்ணத்தைக் கைவிடாமல் இருப்பதே சிறந்த இயல்பு. பாலோ கொயலோவின் சாண்டியாகோ நடந்து காட்டுவதும் இதையே.</p>
+        <div class="subhead">யாருக்கு ஏற்றது</div>
+        <p>புதிய வேலை, புதிய படிப்பு என ஒரு முடிவின் முன் நிற்கும் இளையோருக்கு இது துணிவு தரும் தூண்டுதல். பணி ஓய்வுக்குப் பின், ஒத்திவைத்த கனவுகளை மீண்டும் எண்ணிப் பார்க்கும் மூத்தோருக்கு, "காலம் இன்னும் கடக்கவில்லை" என்று சொல்லும் நூல்.</p>
+        <p><strong>வீட்டில் முயன்று பாருங்கள்:</strong> பேரக்குழந்தைகளுடன் சேர்ந்து நூலின் ஒரு பகுதியைப் படியுங்கள். பிறகு இரண்டு கேள்விகள் கேளுங்கள்: "உன் கனவு என்ன?" "அதை நோக்கி நடக்கும்போது, நீ சிந்தாமல் சுமக்க வேண்டிய எண்ணெய்த் துளி எது?"</p>
+        <div class="subhead">நிறைவாக</div>
+        <p>கனவு காண்பது மட்டும் போதாது; அதை நோக்கி நடப்பவரின் உழைப்பும் பொறுமையும் சுற்றியிருப்போருக்கும் ஒளி தருகின்றன. ரசவாதி நமக்குத் தருவது புதையலுக்கான வரைபடம் அல்ல; ஒத்திவைத்த ஒரு நல்ல எண்ணத்தை இன்றே தொடங்கும் துணிவு.</p>
+        <p>எங்கு கிடைக்கும்: மஞ்சுள் பதிப்பக வெளியீடு; புத்தகக் கடைகளிலும், நூலகங்களிலும், இணைய நூல் அங்காடிகளிலும் கிடைக்கிறது.</p>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">23</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- ஓர் ஒழுக்கம் — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">ஓர் ஒழுக்கம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">வெந்நீர் அருந்தல்</div>
+        <div class="topic-subtitle">நான்காம் ஒழுக்கம் — முதல் பாகம்</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">ஓர் ஒழுக்கம்</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">ஏ. ஹரிஹரன்</div>
+      <div class="body-text">
+<p class="lead-para">அன்பு வணக்கம்!</p>
+        <p>தமிழர் வாழ்வில் அறமும் ஒழுக்கமும் இயல்பாய்ப் பின்னிப் பிணைந்த ஒன்று. எளிய மக்கள் கூட இயல்பாய்ப் பல அறங்களையும் ஒழுக்கங்களையும் பின்பற்றுவதை இன்றும் காண இயலும்.</p>
+        <p>அருள் நெறியான சன்மார்க்க நெறியில் பயணிக்க வள்ளற்பெருமான் 28 ஒழுக்கங்களை நமக்குக் கொடுத்திருக்கிறார். இவ்வொழுக்கங்களை நம் வாழ்வில் எவ்வாறு எளிமையாகக் கடைப்பிடிக்கலாம் என்பதை ஒவ்வொன்றாகப் பார்த்து வருகிறோம். இக்கட்டுரைகளுக்கு ஆதாரமாக விளங்குவது பெண்ணாடம் வள்ளலார் அறநிலைய நிறுவனர் தயவுத்திரு முத்துஜோதி ஐயா அவர்களின் உரையாகும். ஒழுக்கம் என்றால் ஒழுகுகிற வழி, ஒழுகுகிற முறை, ஒழுகலாறு எனலாம். உயிரிரக்கம் என்பதை வாழும் முறை என்கிறார்.</p>
+        <div class="subhead">மெய்யியலில் உயர வள்ளலார் கூறும் வழி</div>
+        <p>சுத்த சன்மார்க்கம் என்பது ஒரு இறையியல் நெறி. கடவுள் நிலை அறிந்து அம்மயமாதலே சுத்த சன்மார்க்கத்தின் இலக்கு. இங்கு ஒழுக்கத்துக்கும் கடவுளை அறிதலுக்கும் என்ன தொடர்பு என்ற வினா எழலாம். வள்ளற்பெருமான் மெய்யியல் வேறு, தனிமனித ஒழுக்கம் வேறு என்று பிரிக்கவில்லை. தனி மனித ஒழுக்கம் இருந்தால்தான் மெய்யியலில் உயர முடியும் என்பது வள்ளற்பெருமான் நமக்குக் காட்டிய வழி. அதனால்தான் உயிர்க்கருணையை வலியுறுத்த வந்த பெருமான் ஜீவகாருண்யம் என்று சொல்லாமல் ஜீவகாருண்ய ஒழுக்கம் என்று சொல்கிறார்.</p>
+        <div class="subhead">அறிவால் ஆய்தல்</div>
+        <p>இரண்டாவதாகப் பெருமான் வலியுறுத்துவது அறிவால் ஆய்தல். நான் ஏன் பிறந்தேன்? எனக்கு ஏன் இவ்வுடல் கொடுக்கப்பட்டிருக்கிறது? மற்ற உயிர்களின் உடலில் இல்லாத சிறப்புகள் இம்மனித உடலில் ஏன் கொடுக்கப்பட்டிருக்கின்றன? பிற உயிர்கள் செய்வதைக் காட்டிலும் கூடுதலாக என்ன செய்ய வேண்டி இறைவன் நமக்கு இந்த உடலைக் கொடுத்திருக்கிறான்? என்று சிந்திப்பது அறிவுடைமை.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">24</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">ஓர் ஒழுக்கம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">ஓர் ஒழுக்கம்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="subhead">மனிதனின் அறிவுத் திறன்</div>
+        <p>மனிதனால் குதிரை போல் வேகமாக ஓட முடியாது. ஆனால் குதிரை மேல் அமர்ந்து வேகமாகச் செல்ல இயலும். பறவை போல் பறக்க இயலாவிட்டாலும் ஒரு சாதனத்தை உருவாக்கிப் பறக்க இயலும். மீன் போல் நீந்த இயலாவிட்டாலும் கப்பலில் அதிக பாரத்தை ஏற்றிக்கொண்டு நீண்ட தூரம் செல்ல இயலும். இவை மனிதனின் அறிவுத் திறனுக்குச் சில சான்றுகள்.</p>
+        <div class="subhead">உடலின் செம்மையான பயன்பாடே ஒழுக்கம்</div>
+        <p>மனத்தையும் அறிவையும் பிறவுயிர்களைக் காட்டிலும் நாம் செம்மையாகப் பயன்படுத்துகிறோமா? எடுத்துக்காட்டாக மாடும் தன் உடலைப் பயன்படுத்தி வாழ்கிறது. நாமும் நம் உடலைக் கொண்டு வாழ்கிறோம். மாட்டைவிட நாம் நம் உடலைச் செம்மையாகப் பயன்படுத்துகிறோமா என்று சிந்திக்கும்போதுதான் சுத்த சன்மார்க்கம் மலர்கிறது.</p>
+        <p>உலகில் எல்லா உயிர்களுக்கும் கண், வாய் முதலிய உறுப்புகள் இருக்கின்றன. அவற்றால் பார்ப்பதற்கும் உண்பதற்கும் மட்டுமே இயலும். ஆனால் நம்மால் கண்ணைக் கொண்டு இரக்கம், கோபம் முதலியவற்றை வெளிப்படுத்த இயலும். வாயைக் கொண்டு உண்பதோடு மட்டுமல்லாமல் இன்சொல், கடுஞ்சொல் எனப் பேசவும் முடியும். பிற உயிர்களைக் காட்டிலும் கூடுதல் ஆற்றல் உள்ள இவ்வுறுப்புகளை நாம் செம்மையாகப் பயன்படுத்த வேண்டும் என்பதே நோக்கம். இவ்வுறுப்புகளைச் செம்மையாகப் பயன்படுத்துவதையே ஒழுக்கம் என்கிறார் பெருமான்.</p>
+        <p>நம் உடலுக்கான ஒழுக்கங்களில் இதுவரை அதிகாலைத் துயில் எழல், மல சலம் கழித்தல், தந்த சுத்தி மற்றும் வழலை நீக்கல் ஆகியவற்றைச் சிந்தித்தோம். இம்மாதத்துக்கான ஒழுக்கமாக நாம் பார்க்கப் போவது வெந்நீர் அருந்துதல் என்னும் ஒழுக்கமாகும்.</p>
+        <div class="subhead">வெந்நீர்</div>
+        <p>குளிப்பதற்கும் குடிப்பதற்கும் வெந்நீரையே பரிந்துரைக்கிறார் வள்ளற்பெருமான். குடிப்பதற்காக வெந்நீர் தயாரிக்கும்போது நாம் எடுத்த தண்ணீரில் ஒரு பங்கு ஆவியாகி, மூன்றில் இரண்டு பங்கு எஞ்சும் அளவுக்குக் கொதிக்க வைக்க வேண்டும். மேலும் இத்தண்ணீரைக் கொதிக்க வைக்கும்போது அதில் சிட்டிகை அளவு சுத்தி செய்த சுக்குத்தூள் சேர்க்க வேண்டும் என்கிறார் வள்ளற்பெருமான்.</p>
+        <p>நாம் ஏன் வெந்நீர் அருந்த வேண்டும்? பெருமான் ஏன் இதைப் பரிந்துரைக்கிறார்? சுக்கை எவ்வாறு சுத்தி செய்வது? வெந்நீர் அருந்துதல் குறித்து அறிவியலின் பார்வை என்ன என்பதை அடுத்த இதழில் தெரிந்துகொள்வோம்.</p>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">25</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- மனம் தொடர் — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">மனம் தொடர்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">மனம் என்னும் மந்திரச் சாவி</div>
+        <div class="topic-subtitle">பகுதி 3 — பரோபகாரமும் சத்துவிசாரமும்</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">மனம் தொடர்</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">ம. அபிராமி</div>
+      <div class="body-text">
+<p class="lead-para">"படிப்படியாய் சன்மார்க்கம் அறிவோம்" தொடரின் முந்தைய இதழ்களில் 236-வது வகுப்பின் முதல் பாதியைக் கண்டோம். வள்ளலாரின் "எல்லா உயிர்களும் இன்புற்று வாழ்க" என்ற அழைப்போடு தொடங்கி, ஐன்ஸ்டீனை ஒரு மகரிஷியாகக் கண்டு, டார்வினுக்கு 3300 ஆண்டுகள் முன்பே தொல்காப்பியர் அறிவின் படிநிலைகளை விளக்கியதையும், "மன் — மனம் — மனிதன்" என்ற மொழித் தொடர்பையும் அறிந்தோம். மனம் எனும் ஆறாம் அறிவே மனிதனை மற்ற உயிரினங்களிலிருந்து பிரிக்கிறது என்பது அன்றைய பாடம். புரட்டாசி இதழின் பகுதி 2, அதே வகுப்பின் இரண்டாம் பாதியை எடுத்தது:</p>
+        <ul><li>பகுத்தறிவு — இரு வகை.</li><li>மனம் — பேயும் ஏணியும்.</li><li>ராமானுஜம் — சலிப்பில்லாத பயணம்.</li></ul>
+        <p>நம் உடம்பு ஒரு புதிர்ப் பெட்டி என்றால் அதைத் திறக்கும் சாவியும் நம்மிடமே உள்ளது — அதுவே மனம். இந்த இதழில் அந்த மனத்தை, வள்ளலாரின் அருட்பாக்கள் வழியாக இன்னும் ஆழமாகக் காண்போம்.</p>
+        <div class="subhead">இறைவனை அடையும் இரு வழிகள்</div>
+        <p>வள்ளலார் காட்டும் வழிகள் இரண்டு: பரோபகாரம், சத்துவிசாரம். இரண்டையும் செய்யவும் மனம் வேண்டும். மனம் என்னும் கருவி இல்லையெனில் இறைவனைத் தேடவே முடியாது; சுத்த சன்மார்க்க நெறியில் மேலேறிச் செல்லும் ஒரே மார்க்கம் மனம்தான். அதனால்தான் "மனம் இருந்தால் மார்க்கம் உண்டு" என்ற பழமொழி வழங்குகிறது.</p>
+        <div class="subhead">பரோபகாரத்துக்கு மனம்</div>
+        <p>ஏழைக்கு இரங்கும் மனம் இல்லாதவரை வள்ளலார் "கடின சித்தம் உள்ளவர்" என்கிறார். பரோபகாரம் என்றால் உயிர்களுக்கு இரங்கி உதவுதல்; இரங்குதல் என்றால் கருணைப்படுதல், ஈரமாதல். ("இறக்க" என்றால் சாவு — அது வேறு; இங்கே பேசுவது மனம் இரங்குவதே.) மனம் தயை கொள்ள வேண்டும் என்பதற்காகவே நூறு நூறு பாடல்களை வள்ளலார் அருளியுள்ளார். ஒருவர் துன்பத்தை மனம் நினைத்தாலன்றி அதை உணரவும் உதவவும் முடியாது.</p>
+        <div class="subhead">வட்டிமேல் வட்டிகொள் பாடல்</div>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">வட்டிமேல் வட்டிகொள் மார்க்கத்தில் நின்றீர்;</div><div class="verse-line">வட்டியை வளர்க்கின்ற மார்க்கத்தை அறியீர்.<span class="quote-cite"> — வள்ளலார்</span></div></div></div>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">26</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">மனம் தொடர்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">மனம் தொடர்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<p>முதல் அடியில் "வட்டி" பணவட்டி; இரண்டாம் அடியில் "வட்டி" இறைவனின் அருள். பணத்தின்மேல் வட்டி வாங்கத் தெரிந்தவர்களுக்கு அருளை வளர்க்கும் வழி தெரியவில்லையே என்று வள்ளலார் வருந்துகிறார். "பெட்டிமேல் பெட்டி வைத்து ஆள்கின்றீர்" — தானியமும் நவரத்தினமும் பெட்டிமேல் பெட்டியாகச் சேர்த்து, "வயிற்றுப் பெட்டியை" நிரப்பிக்கொள்கிறார்கள்; அறுசுவைக்குப் பின்னால் ஓடுகிறார்கள். ஆனால் "பட்டினி கிடப்பாரைப் பார்க்கவும் நேரீர்" — பசியால் வாடுவோரைப் பார்க்கவும் மனம் வருவதில்லை; "நேரீர்" என்றால் அந்தச் சூழலுக்குள் நெருங்கவே மாட்டீர்கள், தவிர்த்துத் தூரம் செல்கிறீர்கள் என்று பொருள்.</p>
+        <p>"பழங்கஞ்சியாயினும் வழங்கவும் நினையீர்" — இரண்டு மூன்று நாள் புளித்த பழங்கஞ்சியைக்கூடக் கொடுக்க மனம் வருவதில்லை; எத்தனையோ வீடுகள் வெளியே பட்டினி கிடக்கின்றன. "எட்டிபோல் வாழ்கின்றீர்; கொட்டிபோல் கிளைத்தீர்" — எட்டிமரம் வளமாக வளர்ந்தும் யாருக்கும் பயன்படாது, தொட்டாலே வாயில் கசப்பு; கொட்டிச்செடி தண்ணீரும் உரமும் இன்றிக் கிளைத்துப் பெருகும்; அதுபோலப் பயனின்றிப் பெருக வாழ்கிறீர்கள் என்கிறார்.</p>
+        <div class="subhead">எண்ணம் — சொல் — செயல்</div>
+        <p>இப்பாடல் உணர்த்துவது: மனம் நினைக்க வேண்டும்; வழங்க நினைக்க வேண்டும். ஓர் இரக்கச் செயல் நிகழ வேண்டுமானால் முதலில் சொல் கருணையாக வர வேண்டும்; அதற்கு மனம் கருணை மயமாக வேண்டும். அதனால்தான் ஞான வாழ்க்கையில் எண்ணம், சொல், செயல் என்ற மூன்று படிகள் சொல்லப்படுகின்றன. ஒளவையின் "அறம் செய விரும்பு" என்பதும் "அறம் செய்" என்று மட்டும் கூறாமல் "விரும்பு" என்கிறது; விரும்புவது மனம்தானே — அறச்செயல் நிகழ முதலில் மனம் அறத்தை விரும்ப வேண்டும்.</p>
+        <p>மனம் செயல்படாதவர்களே "கடின சித்தர்". மனம், சித்தம், புத்தி, அகங்காரம் என்ற அந்தக்கரணங்கள் நான்கில் ஒன்றான சித்தம் கருணை தோய்ந்து இறைமயமாக இருக்க வேண்டியது; ஆனால் அது கடுமையைச் சேர்த்துக்கொண்டே இருக்கிறது. "கரும்பை விட்டுக் கடுவிளைத்துக் கழிக்கின்ற உலகர்" என்ற பாடலில் "கடு" என்பது விஷம். அதனால்தான் வாரியார் சுவாமிகள் பெண்களைப் பார்த்து, கடுகு விஷம், தாளிக்கச் சீரகத்தைப் பயன்படுத்துங்கள் என்பாராம்.</p>
+        <div class="subhead">சத்துவிசாரத்துக்கு மனம்</div>
+        <p>சத் என்றால் உண்மை; உலகின் ஒரே உண்மை இறைப்பொருள் — அது நம் அகத்துள் இருக்கிறது; புறத்திலுள்ளவை அதை விளக்கச் சொல்லப்பட்ட கருவிகளும் கற்பனைகளும்தான். ஆனால் நாம் அந்தப் புறக் கதைகளையே பிடித்துக்கொண்டிருக்கிறோம். உலக வாசனைகளின் பின்னால் ஓடி ஓய்ந்த மனத்தைச் சத்தை நோக்கி இழுத்து வருவதே சத்துவிசாரம். "வி" என்பது முன்னொட்டு; ஆகவே உண்மையாகிய இறைப்பொருளை மேலான முறையில் விசாரிப்பதே இது.</p>
+        <div class="subhead">வன்புகழும் நின்புகழும்</div>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">வன்புகழைக் கேட்க மனம் கொண்டதல்லால்</div><div class="verse-line">நின் புகழைக் கேட்க நினைத்ததில்லை.<span class="quote-cite"> — வள்ளலார்</span></div></div></div>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">27</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">மனம் தொடர்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">மனம் தொடர்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<p>என்று இறைவனாகவே மாறிய மாபெரும் சித்தரான வள்ளலார் வருந்துகிறார். "வன்புகழ்" என்பது கொலை, குத்து, பாலியல் வன்முறை, திருட்டு, வஞ்சனை நிறைந்த திரைப்படங்களை — ஒரே நேரத்தில் நாற்பது பேரைக் கத்தியால் கொல்லும் காட்சிகளை — பெருமையாகப் பேசும் மனப்போக்கு. அவன் அருட்புகழைக் கேட்கவும், அவனை விசாரிக்கவும் மனம் ஒத்துழைக்க வேண்டும்.</p>
+        <div class="subhead">திருக்கூட்டமும் கேள்வி விருந்தும்</div>
+        <div class="slim-quote"><div class="quote-text"><div class="verse-line">தம்மை மறந்து அருளமுதம் உண்டு தேக்கும்</div><div class="verse-line">தகையுடையார் திருக்கூட்டம் சார்ந்து நாயேன்</div><div class="verse-line">வெம்மையெல்லாம் தவிர்த்து மனம் குளிர.<span class="quote-cite"> — வள்ளலார்</span></div></div></div>
+        <p>என்று வள்ளலார் ஏங்குகிறார். தகுதியுடையோர் கூட்டம் "திருக்கூட்டம்"; தகுதியற்றோர் கூட்டம் "தெருக்கூட்டம்". "வெம்மை" என்பது காமம், கோபம், பொறாமை, வஞ்சனை, பஞ்சமாபாதங்கள் நிறைந்த சூடு. அது தணிவது எப்போது? அதே பாடலில் விடை: "கேள்வி விருந்தால் அறியும் மெய்யறிவாம் வீட்டில் … செம்மை தரும் மௌன நிலை மேற்கொண்டு … இரவு பகல் ஒன்றும் தெரியா வண்ணம் … இம்மையிலே இம்மையினும் காணாச் சுத்த இன்ப நிலை அடைவேனோ ஏழையேனே." "கேள்வி விருந்து" என்பது ஞானிகளிடமும் நூல்களிடமும் கேட்டறிவது — அதுவே சத்துவிசாரம். ஆக, பரோபகாரத்துக்கும் சத்துவிசாரத்துக்கும் மனம் ஒத்துழைத்தால் கடவுள் அருள் கிட்டும்; அதனால் அது மந்திரச் சாவி.</p>
+        <div class="subhead">சிறுமையும் பெருமையும் — நினைந்து நினைந்து</div>
+        <p>சத்துவிசாரத்தின் ஒரு வழி: நமது சிறுமையையும் இறைவனின் பெருமையையும் நினைப்பது. நம்மிடம் பொறாமை, பொச்சரிப்பு, வஞ்சனை, சூது போன்ற தீய குணங்கள் நிறைந்துள்ளன; இருந்தும் ஆன்மாவாக, இறைவனின் கூறாக, இறைவன் இந்த மலநாற்றமும் புலால் நாற்றமும் வீசும் உடலில் இறுதிவரை — பிறப்பதற்கு முன் அணுவாக இருந்த நாளிலிருந்தே — குடியிருக்கிறான். ஒரு குடிசையின் நாற்றம் தாளாமல் வெளியே ஓடும் நாம், அதில் அவன் உறைவதை நினைத்தால் மனம் நெகிழாதா? ஒரு வெள்ளைத்தாளில் நற்குணங்களையும் தீக்குணங்களையும் பட்டியலிட்டுப் பாருங்கள் — நற்குணங்கள் ஒன்றிரண்டோடு நிற்கும்; தீக்குணங்கள் தாளையே நிரப்பும்.</p>
+        <p>வள்ளலார் தாம் வழிபட்ட திருவிளக்கையும் கண்ணாடியையும் வெளியே வைத்து, தீபத்தின் முன்னிலையில் — ஒளியில் — இறைவன் இருப்பதாகப் பாவித்து வழிபடப் பணித்தார். அந்த வழிபாட்டுக்கான 28 பாடல்களில் முதலாவது "நினைந்து நினைந்து" என்று தொடங்குகிறது: முதல் நினைவு — என் சிறுமை; இரண்டாவது — இறைவன் பெருமை; பின் உணர்ந்து உணர்ந்து, நெகிழ்ந்து நெகிழ்ந்து, அன்பே நிறைந்து நிறைந்து, ஊற்றெழும் கண்ணீரால் புறவுடலும் அகவுடலும் நனைந்து நனைந்து, "நன்னிதியே, ஞானநடத்தரசே, என்னுயிர் நாயகனே" என்று வனைந்து வனைந்து ஏத்துதல். மனம் ஒத்துழைத்தாலன்றி இந்நிலை வாய்க்காது.</p>
+        <p>(அடுத்த இதழில் தொடரும்...)</p>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">28</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- இயற்கை தரும் இன்பம் — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">இயற்கை தரும் இன்பம்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">அதிரப்பள்ளி அருவி</div>
+        <div class="topic-subtitle">சாலக்குடி ஆற்றின் நீர்வீழ்ச்சி</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">இயற்கை தரும் இன்பம்</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">தொகுப்பு: ஆசிரியர் குழு</div>
+      <div class="body-text">
+<figure class="article-figure img-banner img-banner-full"><img src="Images/09-athirappilly.jpeg" alt="திருச்சூர் மாவட்டம், அதிரப்பள்ளி அருவி"><figcaption class="img-caption">திருச்சூர் மாவட்டம், அதிரப்பள்ளி அருவி</figcaption></figure>
+        <p class="lead-para">அதிரப்பள்ளி அருவி கேரளத்தின் திருச்சூர் மாவட்டத்தில் அதிரப்பள்ளி ஊராட்சியில் அமைந்துள்ளது. 83.7 அடி உயரமுள்ள இந்த அருவி சாலக்குடி ஆற்றில் உள்ளது. வழச்சல் மற்றும் சோலையாறு காட்டுப்பகுதிக்கு அருகில் அமைந்திருக்கிறது.</p>
+        <p>கார்த்திகை மாதத்தின் இந்த இதழில், மலைக்காட்டிலிருந்து இறங்கும் இந்த நீரை ஒரு கணம் பார்த்து மனம் நிறைவோம்.</p>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">29</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- அறநிலையச் செய்திகள் — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">அறநிலையச் செய்திகள்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">அறநிலைய நிகழ்வுகள் — அக்டோபர்-நவம்பர் 2026</div>
+        <div class="topic-subtitle">அக்டோபர்-நவம்பர் 2026</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">அறநிலையச் செய்திகள்</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">க. குமாரவேல்</div>
+      <div class="body-text">
+<div class="activities-image-grid"><figure class="article-figure"><img src="Images/10-header-logo-01.jpeg" alt="10-header-logo-01.jpeg"></figure>
+        <figure class="article-figure"><img src="Images/10-header-logo-02.jpeg" alt="10-header-logo-02.jpeg"></figure>
+        </div><p class="lead-para">பெண்ணாடம் வள்ளலார் அறநிலையம் கடலூர் மாவட்டம் திட்டக்குடி வட்டத்திலுள்ள பெண்ணாடம் என்னும் ஊரில் இயங்கிவரும் ஆதரவற்ற முதியோர் மற்றும் மாணவர் வாழ்விடமாகும்.</p>
+        <p>இவ்வறநிலையம் இங்கு வசிக்கும் முதியவர் மற்றும் மாணவர் நலனைப் பேணுவதோடு தமிழ்வளர்ச்சி, மருத்துவம், சுற்றுப்புற மாணவர் நலன், சுற்றுச்சூழல் நலன் குறித்துப் பல்வேறு சமூகத் தொண்டுகள் ஆற்றும் நிறுவனமாகும்.</p>
+        <p>இங்கு மாதந்தோறும், ஆண்டுதோறும் எனப் பல்வேறு நிகழ்வுகள் அறநிலைய வளாகத்திலும், மெய்நிகர் தளத்திலும் நிகழ்ந்து வருகின்றன. இந்நிகழ்வுகளில் வாசகர்களும் கலந்து கொண்டு பயன்பெறலாம்.</p>
+        <div class="subhead">அக்டோபர்-நவம்பர் 2026 இலவச ஹோமியோபதி மருத்துவ முகாம்</div>
+        <p>இது ஒவ்வொரு மாதப் பூசத்தன்று நடைபெறும் நிகழ்வாகும். 05.10.2026 மற்றும் 01.11.2026 ஆகிய இரு தினங்களிலும் இந்நிகழ்வு நடைபெற்றது. தயவு மருத்துவர் அருள் MD, ஹோமியோபதி மருத்துவர் அவர்களால் இலவசமாக மருத்துவம் பார்க்கப்பட்டு மருந்துகளும் இலவசமாக வழங்கப்பட்டது.</p>
+        <p>பெண்ணாடம் சுற்றுவட்டாரத்தில் உள்ள முதியவர்களும் பொதுமக்களும் இதில் கலந்து கொண்டு பயனடைந்தனர்.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">30</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">அறநிலையச் செய்திகள்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">அறநிலையச் செய்திகள்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="image-pair-row"><figure class=""><img src="Images/10-homoeopathy-03.jpeg" alt="மருத்துவப் பரிசோதனை"><figcaption class="img-caption">மருத்துவப் பரிசோதனை</figcaption></figure>
+        <figure class=""><img src="Images/10-homoeopathy-01.jpeg" alt="இலவச மருந்துகள்"><figcaption class="img-caption">இலவச மருந்துகள்</figcaption></figure>
+        </div><div class="subhead">மாதப்பூசம் — விளக்கு வழிபாடு மற்றும் அன்னதானம் — அக்டோபர்-நவம்பர் 2026</div>
+        <p>05.10.2026 திங்கட்கிழமை அன்று புரட்டாசி மாதப் பூச நிகழ்வும், 01.11.2026 ஞாயிற்றுக்கிழமை அன்று ஐப்பசி மாதப் பூச நிகழ்வும் இனிதே நடைபெற்றன. இவ்விரு தினங்களிலும் விளக்கு வழிபாடு நடைபெற்றது. பெண்ணாடம் சுற்றுவட்டாரத்திலுள்ள மகளிர் கலந்து கொண்டனர். வழிபாட்டுக்குத் தேவையான பொருட்களையும் அறநிலையமே வழங்கியது.</p>
+        <figure class="article-figure img-banner img-banner-full"><img src="Images/10-poosam-01.jpeg" alt="மாதப்பூச விளக்கு வழிபாடு"><figcaption class="img-caption">மாதப்பூச விளக்கு வழிபாடு</figcaption></figure>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">31</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">அறநிலையச் செய்திகள்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">அறநிலையச் செய்திகள்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="subhead">வள்ளலார் வருவிக்கவுற்ற தினம் — அக்டோபர் 2026</div>
+        <p>வள்ளற்பெருமான் வருவிக்கவுற்ற தினம் புரட்டாசி மாதப் பூச நாளோடு இணைந்து வந்தது. வருவிக்கவுற்ற தினத்தை முன்னிட்டு அறநிலையத்தில் சன்மார்க்கக் கொடியேற்றம் நடைபெற்றது.</p>
+        <div class="image-pair-row"><figure class=""><img src="Images/10-vallalar-day-01.jpeg" alt="சன்மார்க்கக் கொடியேற்றம்"><figcaption class="img-caption">சன்மார்க்கக் கொடியேற்றம்</figcaption></figure>
+        <figure class=""><img src="Images/10-vallalar-day-05.jpeg" alt="மகளிர் வழிபாடு"><figcaption class="img-caption">மகளிர் வழிபாடு</figcaption></figure>
+        </div><p>பள்ளி மாணவர்களுக்கு வள்ளற்பெருமான் வருவிக்கவுற்ற தினத்தை நினைவூட்டும் வகையில் ஓவியப் போட்டி, பேச்சுப் போட்டி, பாட்டுப் போட்டி, வினாடி வினா போன்ற நிகழ்வுகள் நடத்தி மாணவர்களுக்குப் பரிசுகளும், சான்றிதழ்களும் வழங்கப்பட்டன.</p>
+        <figure class="article-figure img-banner img-banner-full"><img src="Images/10-vallalar-day-06.jpeg" alt="மண்டபத்தில் கூடிய மாணவர்கள்"><figcaption class="img-caption">மண்டபத்தில் கூடிய மாணவர்கள்</figcaption></figure>
+        <p>வள்ளற்பெருமான் வருவிக்கவுற்ற தினம் மற்றும் பூச நாள் முன்னிட்டுச் சிறப்பு அன்னதானம் வழங்கப்பட்டது.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">32</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">அறநிலையச் செய்திகள்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">அறநிலையச் செய்திகள்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="image-pair-row"><figure class=""><img src="Images/10-vallalar-day-03.jpeg" alt="அன்னதானம் வழங்கல்"><figcaption class="img-caption">அன்னதானம் வழங்கல்</figcaption></figure>
+        <figure class=""><img src="Images/10-vallalar-day-07.jpeg" alt="அன்னதான வாகனம்"><figcaption class="img-caption">அன்னதான வாகனம்</figcaption></figure>
+        </div><figure class="article-figure img-half"><img src="Images/10-vallalar-day-08.jpeg" alt="அன்னதானப் பாத்திரங்கள்"><figcaption class="img-caption">அன்னதானப் பாத்திரங்கள்</figcaption></figure>
+        <div class="subhead">அறநிலையத்தைப் பார்வையிட வந்த பேபி மெட்ரிகுலேஷன் பள்ளி மாணவர்கள் — அக்டோபர் 2026</div>
+        <p>பெண்ணாடத்தில் அமைந்துள்ள பேபி மெட்ரிகுலேஷன் பள்ளி மாணவர்கள் மற்றும் ஆசிரியர்கள் அறநிலையத்தைப் பார்வையிட வந்தனர். அறநிலையத்தில் அமைந்துள்ள வள்ளலார் வரலாற்றுக் கண்காட்சியைக் கண்டு, வழிபாடு செய்து, முதியவர்களிடம் ஆசி பெற்றனர். அறநிலையம் சார்பாக மாணவர்களுக்குத் தின்பண்டம் வழங்கப்பட்டது.</p>
+        <div class="image-pair-row"><figure class=""><img src="Images/10-exhibition-02.jpeg" alt="அறநிலைய வாயிலில் பள்ளி மாணவர்கள்"><figcaption class="img-caption">அறநிலைய வாயிலில் பள்ளி மாணவர்கள்</figcaption></figure>
+        <figure class=""><img src="Images/10-exhibition-01.jpeg" alt="முதியவர்களுடன் அமர்ந்த மாணவர்கள்"><figcaption class="img-caption">முதியவர்களுடன் அமர்ந்த மாணவர்கள்</figcaption></figure>
+        </div></div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">33</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">அறநிலையச் செய்திகள்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">அறநிலையச் செய்திகள்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<div class="image-pair-row"><figure class=""><img src="Images/10-exhibition-04.jpeg" alt="வள்ளலார் திருவுருவத்துக்கு முன் மாணவர்கள்"><figcaption class="img-caption">வள்ளலார் திருவுருவத்துக்கு முன் மாணவர்கள்</figcaption></figure>
+        <figure class=""><img src="Images/10-exhibition-05.jpeg" alt="வழிபாட்டு மண்டபத்தில் மாணவர்கள்"><figcaption class="img-caption">வழிபாட்டு மண்டபத்தில் மாணவர்கள்</figcaption></figure>
+        </div><figure class="article-figure img-half"><img src="Images/10-exhibition-06.jpeg" alt="வளாகத்தில் அமர்ந்த மாணவர்கள்"><figcaption class="img-caption">வளாகத்தில் அமர்ந்த மாணவர்கள்</figcaption></figure>
+        <div class="subhead">அறநிலைய மாணவர்களுக்கான மருத்துவப் பரிசோதனை — அக்டோபர் 2026</div>
+        <p>அறநிலைய வளாகத்தில் மாணவர்களுக்கு 10.10.2026 அன்று மருத்துவப் பரிசோதனை செய்யப்பட்டு, தேவையான மருந்துகள் வழங்கப்பட்டன.</p>
+        <figure class="article-figure img-half"><img src="Images/10-health-check-02.jpeg" alt="மாணவர் மருத்துவப் பரிசோதனை"><figcaption class="img-caption">மாணவர் மருத்துவப் பரிசோதனை</figcaption></figure>
+        <div class="subhead">கணினிப் பயிற்சி மற்றும் தேசியத் திறனாய்வுத் தேர்வு — அக்டோபர்-நவம்பர் 2026</div>
+        <p>ஏழை மாணவர்கள் அடிப்படைக் கணினி அறிவு பெற வேண்டும் என்ற நோக்கில் ஞாயிற்றுக்கிழமைகளில் அறநிலைய மாணவர்கள் மட்டுமல்லாமல் வெளி மாணவர்களுக்கும் அடிப்படைக் கணினிப் பயிற்சி அளிக்கப்படுகிறது.</p>
+        </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">34</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">அறநிலையச் செய்திகள்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="continuation-banner"><span class="cont-section-name">அறநிலையச் செய்திகள்</span><span class="cont-page-info">தொடர்ச்சி</span></div><div class="section-divider">•   •   •</div>
+      <div class="body-text">
+<figure class="article-figure img-banner img-banner-full"><img src="Images/10-computer-01.jpeg" alt="அடிப்படைக் கணினிப் பயிற்சி"><figcaption class="img-caption">அடிப்படைக் கணினிப் பயிற்சி</figcaption></figure>
+        <p>தேசியத் திறனாய்வுத் தேர்வு (NMMS) என்பது அரசு மற்றும் அரசு உதவி பெறும் பள்ளியில் படிக்கும் ஏழை மாணவர்கள் மாதந்தோறும் ரூ. 1000 உதவித்தொகை பெறுவதற்காக அரசால் நடத்தப்படும் ஒரு தேர்வு ஆகும். இதில் வெற்றிபெறும் மாணவர்கள் 8-ம் வகுப்பிலிருந்து 12-ம் வகுப்பு வரை மாதந்தோறும் ரூ. 1000 உதவித்தொகை பெற முடியும். பெண்ணாடம் சுற்றுவட்டாரத்திலுள்ள ஏழைக் குடும்பங்களின் நலன் கருதி இல்லத்தில் NMMS தேர்வுக்கான பயிற்சி ஞாயிற்றுக்கிழமைகளில் நடைபெறுகிறது. இதில் அரசு மற்றும் அரசு உதவி பெறும் பள்ளி மாணவர்கள் கலந்து கொண்டு தேர்வுக்குத் தயாராகிறார்கள்.</p>
+        <figure class="article-figure img-banner img-banner-full"><img src="Images/10-nmms-02.jpeg" alt="தேசியத் திறனாய்வுத் தேர்வுப் பயிற்சி"><figcaption class="img-caption">தேசியத் திறனாய்வுத் தேர்வுப் பயிற்சி</figcaption></figure>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">35</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+  <!-- அடுத்த இதழில் — page (placeholder; rebalance will distribute) -->
+  <div class="page">
+    <div class="glossy"></div>
+    <span class="corner-tl">❈</span>
+    <span class="corner-tr">❈</span><span class="corner-br">❈</span>
+    <div class="page-header">
+      <span class="section-name">அடுத்த இதழில்</span>
+      <span class="mag-name">வான் வளரொளி இதழ்</span>
+    </div>
+    <div class="content-area">
+      <div class="section-header">
+        <div class="topic-title">தை 2027 — இதழ் 5</div>
+        <div class="topic-subtitle">அடுத்த இதழில் • உங்கள் கருத்து</div>
+        <div class="section-label-row">
+          <span class="lotus-icon">❀</span>
+          <span class="section-label">அடுத்த இதழில்</span>
+          <span class="lotus-icon">❀</span>
+        </div>
+        <div class="title-underline"></div>
+      </div>
+      <div class="section-divider">•   •   •</div>
+      <div class="author-byline">ஆசிரியர் குழு</div>
+      <div class="body-text">
+<div class="subhead">உங்கள் கருத்தை எழுதுங்கள்</div>
+        <p class="lead-para">புரட்டாசி இதழுக்குப் பின் வாசகர்களின் கருத்துகள் இந்த இதழ் உருவாகத் துணை நின்றன. கார்த்திகை இதழைப் படித்துவிட்டு, உங்களுக்கு நெருக்கமாக இருந்த கட்டுரையையும் நீங்கள் எதிர்பார்க்கும் பகுதிகளையும் எழுதி அனுப்புங்கள். அடுத்த இதழில் சிலவற்றைத் தேர்ந்து வெளியிடுவோம்.</p>
+        <p>தை இதழில் வழக்கமான பகுதிகளுடன் புதிய கட்டுரைகளும் இடம்பெறும். அவற்றின் விவரங்களை அடுத்த இதழில் காணலாம்.</p>
+        <div class="highlights-box"><div class="box-title">இதழில் பங்களிக்க / தொடர்புகொள்ள</div><ul><li>கட்டுரைகள், கவிதைகள், இயற்கைப் படங்கள் அனுப்பலாம்</li><li>மின்னஞ்சல்: vallalararanilayampdm@gmail.com</li><li>WhatsApp: +91 97880 33666</li><li>வலையொளி: https://www.youtube.com/@pennadamvallalararanilayam</li><li>அடுத்த இதழ் வெளியீடு: தை 2027 — பிப்ரவரி 1, 2027</li></ul></div>
+        <div class="closing"><p>வான் வளரொளி இதழின் நான்காம் பயணம் இங்கே நிறைவுபெறுகிறது. உங்கள் வாசிப்பும் ஆதரவும் இந்த அறப்பணியைத் தொடர வைக்கும். மீண்டும் தையில் சந்திப்போம்!</p><div class="lotus-end">❀</div></div>
+      </div>
+    </div>
+    <div class="page-footer">
+      <span class="issue-info">இதழ் எண்: 4  |  கார்த்திகை 2026</span>
+      <span class="page-number">36</span>
+      <img class="van-logo-footer" src="Images/van-logo.jpg" alt="VAN">
+    </div>
+  <span class="corner-bl">❈</span></div>
+
+</body>
+</html>

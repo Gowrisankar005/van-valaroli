@@ -235,7 +235,7 @@ def render_directive(name: str, attrs: dict, lines: list, warnings: list) -> str
     if name == 'image':
         src = attrs.get('src', '')
         caption = attrs.get('caption', '')
-        img_type = attrs.get('type', 'float')   # float | float-left | banner | banner-full | half
+        img_type = attrs.get('type', 'float')   # float | float-left | banner | banner-full | half | portrait | portrait-left
         type_class = {
             'float': 'img-right',
             'float-left': 'img-left',
@@ -243,6 +243,7 @@ def render_directive(name: str, attrs: dict, lines: list, warnings: list) -> str
             'banner-full': 'img-banner img-banner-full',
             'half': 'img-half',
             'portrait': 'img-portrait',
+            'portrait-left': 'img-portrait-left',
         }.get(img_type, 'img-right')
         if not src:
             warnings.append("image directive missing src=")

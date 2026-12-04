@@ -1321,6 +1321,20 @@
       border-radius: 0 !important;
     }
 
+    /* ── Mode 6: Portrait floated left, uncropped — 45mm wide, text
+       wraps to its right. For a tall subject image (book cover) that
+       .img-left would crop to 60x45mm landscape. */
+    .img-portrait-left {
+      float: left;
+      width: 45mm;
+      margin: 1mm 6mm 3mm 0;
+    }
+    .img-portrait-left img {
+      border: none !important;
+      border-radius: 0 !important;
+      height: auto !important;
+    }
+
     /* Image itself: maintain aspect ratio, thin gold border */
     .article-figure img {
       width: 100%;
